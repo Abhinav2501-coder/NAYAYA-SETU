@@ -1,0 +1,50 @@
+{
+  "vandalised_property": {
+    "candidates": 47,
+    "added_orig_to_train": 22,
+    "added_views_4x": 88,
+    "total_train_orig_now": 72
+  },
+  "broken_speed_breaker": {
+    "candidates": 65,
+    "added_orig_to_train": 28,
+    "added_views_4x": 112,
+    "total_train_orig_now": 60
+  },
+  "blocked_drain": {
+    "candidates": 54,
+    "added_orig_to_train": 25,
+    "added_views_4x": 100,
+    "total_train_orig_now": 63
+  },
+  "open_manhole": {
+    "candidates": 31,
+    "added_orig_to_train": 28,
+    "added_views_4x": 112,
+    "total_train_orig_now": 63
+  },
+  "broken_public_tap": {
+    "candidates": 53,
+    "added_orig_to_train": 28,
+    "added_views_4x": 112,
+    "total_train_orig_now": 60
+  },
+  "broken_tactile_paving": {
+    "candidates": 57,
+    "added_orig_to_train": 23,
+    "added_views_4x": 92,
+    "total_train_orig_now": 47
+  },
+  "damaged_divider": {
+    "candidates": 65,
+    "added_orig_to_train": 28,
+    "added_views_4x": 112,
+    "total_train_orig_now": 60
+  },
+  "damaged_village_road": {
+    "candidates": 48,
+    "added_orig_to_train": 28,
+    "added_views_4x": 112,
+    "total_train_orig_now": 66
+  }
+}

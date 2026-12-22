@@ -1,0 +1,844 @@
+{
+  "total_classes": 119,
+  "total_raw_images": 8008,
+  "avg_per_class": 67.3,
+  "min_count": 51,
+  "max_count": 112,
+  "classes_under_40": [],
+  "elapsed_seconds": 636.8,
+  "per_class": [
+    {
+      "model_class": "broken_tactile_paving",
+      "count": 51,
+      "added": 51,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_cctv",
+      "count": 52,
+      "added": 52,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_fan_light",
+      "count": 52,
+      "added": 52,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dirty_toilet",
+      "count": 52,
+      "added": 52,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "overloaded_socket",
+      "count": 53,
+      "added": 53,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "unlabelled_chemicals",
+      "count": 54,
+      "added": 54,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_window",
+      "count": 55,
+      "added": 55,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "construction_dust",
+      "count": 57,
+      "added": 57,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_lab_equipment",
+      "count": 58,
+      "added": 58,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "overflowing_drain",
+      "count": 58,
+      "added": 58,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_sports_equipment",
+      "count": 59,
+      "added": 59,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "crop_stubble_fire",
+      "count": 59,
+      "added": 59,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_bus_stop",
+      "count": 60,
+      "added": 60,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "polluted_waterbody",
+      "count": 60,
+      "added": 60,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_construction",
+      "count": 61,
+      "added": 61,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "wires_touching_trees",
+      "count": 61,
+      "added": 61,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "blocked_bus_bay",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "blocked_wheelchair_path",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "biomedical_waste",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "blocked_exit",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_canal",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_classroom_door",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_crash_barrier",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_fume_hood",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_geyser",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_lift",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_public_tap",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_solar_light",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_speed_breaker",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_railing",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_tap_flush",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_stall_door",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "contaminated_food",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_board",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_bridge",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "burnt_meter_box",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_college_bus",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_books",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_court",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_crematorium",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_gym_equipment",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_panchayat_building",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_divider",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_ration_shop",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_parking",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_water_tank",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dangerous_tree",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dirty_tap_water",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dirty_water_cooler",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dry_tap",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dirty_water_container",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "e_waste",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "garbage_burning",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "footpath_encroachment",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_hoarding",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_power_hook",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_tree_cutting",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "industrial_pollution",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_sand_mining",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "kitchen_garbage",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_water_connection",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "injured_animal",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "missing_safety_gear",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "light_off_night",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "no_soap",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "no_ramp",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "lake_encroachment",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "overflowing_bin",
+      "count": 62,
+      "added": 62,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "open_manhole",
+      "count": 62,
+      "added": 62,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "overflowing_septic",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "open_road_work",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "pest_infestation",
+      "count": 62,
+      "added": 62,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "projector_not_working",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "signal_not_working",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "stray_dog_pack",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "streetlight_on_daytime",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "sewage_into_waterbody",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "unhygienic_kitchen",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "uncovered_food",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "water_leak",
+      "count": 62,
+      "added": 62,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dirty_utensils",
+      "count": 63,
+      "added": 63,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "fallen_tree",
+      "count": 63,
+      "added": 63,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "blocked_drain",
+      "count": 64,
+      "added": 64,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "overgrown_vegetation",
+      "count": 66,
+      "added": 66,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "fallen_pole",
+      "count": 67,
+      "added": 67,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "collapsed_wall",
+      "count": 68,
+      "added": 68,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "construction_debris",
+      "count": 68,
+      "added": 68,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "expired_extinguisher",
+      "count": 68,
+      "added": 68,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "stray_cattle",
+      "count": 68,
+      "added": 68,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_gate_wall",
+      "count": 69,
+      "added": 69,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_computer",
+      "count": 69,
+      "added": 69,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "dangerous_building",
+      "count": 69,
+      "added": 69,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_footpath",
+      "count": 72,
+      "added": 72,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "damp_wall_mould",
+      "count": 73,
+      "added": 73,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_furniture",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "ceiling_leak",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "choked_nullah",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_park_equipment",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_school_building",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "dirty_corridor",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_posters",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "missing_drain_cover",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "road_cave_in",
+      "count": 74,
+      "added": 74,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_signboard",
+      "count": 78,
+      "added": 78,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "stagnant_water",
+      "count": 85,
+      "added": 85,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_village_road",
+      "count": 88,
+      "added": 88,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "waterlogging",
+      "count": 88,
+      "added": 88,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "dead_animal",
+      "count": 91,
+      "added": 91,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "faded_road_marking",
+      "count": 91,
+      "added": 91,
+      "tier": "Auto-download",
+      "skipped": false
+    },
+    {
+      "model_class": "abandoned_vehicle",
+      "count": 92,
+      "added": 92,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "garbage_pile",
+      "count": 93,
+      "added": 93,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "illegal_parking",
+      "count": 93,
+      "added": 93,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "broken_pathway",
+      "count": 94,
+      "added": 94,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "road_crack",
+      "count": 97,
+      "added": 97,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "spoiled_food",
+      "count": 98,
+      "added": 98,
+      "tier": "Partial",
+      "skipped": false
+    },
+    {
+      "model_class": "exposed_wiring",
+      "count": 102,
+      "added": 102,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "pothole",
+      "count": 111,
+      "added": 111,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "damaged_transformer",
+      "count": 112,
+      "added": 112,
+      "tier": "Ready",
+      "skipped": false
+    },
+    {
+      "model_class": "vandalised_property",
+      "count": 112,
+      "added": 112,
+      "tier": "Ready",
+      "skipped": false
+    }
+  ]
+}

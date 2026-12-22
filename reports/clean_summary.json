@@ -1,0 +1,1204 @@
+{
+  "backbone": "google/siglip-base-patch16-224",
+  "total_classes": 119,
+  "total_raw": 8008,
+  "total_kept": 5091,
+  "total_train_originals": 4087,
+  "total_eval_holdout": 1004,
+  "avg_kept_per_class": 42.8,
+  "min_kept": 26,
+  "max_kept": 60,
+  "classes_under_25": [],
+  "per_class": [
+    {
+      "model_class": "ceiling_leak",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 26,
+      "train": 21,
+      "eval": 5,
+      "avg_siglip_pos": 0.0735,
+      "in_top10_prompt_rate": 0.962
+    },
+    {
+      "model_class": "damaged_board",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 27,
+      "train": 22,
+      "eval": 5,
+      "avg_siglip_pos": 0.0572,
+      "in_top10_prompt_rate": 0.815
+    },
+    {
+      "model_class": "broken_tactile_paving",
+      "tier": "Auto-download",
+      "raw": 51,
+      "kept": 30,
+      "train": 24,
+      "eval": 6,
+      "avg_siglip_pos": 0.1177,
+      "in_top10_prompt_rate": 0.933
+    },
+    {
+      "model_class": "damaged_park_equipment",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 30,
+      "train": 24,
+      "eval": 6,
+      "avg_siglip_pos": 0.1065,
+      "in_top10_prompt_rate": 0.933
+    },
+    {
+      "model_class": "biomedical_waste",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 32,
+      "train": 26,
+      "eval": 6,
+      "avg_siglip_pos": 0.0832,
+      "in_top10_prompt_rate": 0.969
+    },
+    {
+      "model_class": "illegal_construction",
+      "tier": "Auto-download",
+      "raw": 61,
+      "kept": 32,
+      "train": 26,
+      "eval": 6,
+      "avg_siglip_pos": 0.0811,
+      "in_top10_prompt_rate": 0.906
+    },
+    {
+      "model_class": "industrial_pollution",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 33,
+      "train": 26,
+      "eval": 7,
+      "avg_siglip_pos": 0.1124,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_signboard",
+      "tier": "Ready",
+      "raw": 78,
+      "kept": 34,
+      "train": 27,
+      "eval": 7,
+      "avg_siglip_pos": 0.073,
+      "in_top10_prompt_rate": 0.735
+    },
+    {
+      "model_class": "broken_stall_door",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 35,
+      "train": 28,
+      "eval": 7,
+      "avg_siglip_pos": 0.0561,
+      "in_top10_prompt_rate": 0.971
+    },
+    {
+      "model_class": "overloaded_socket",
+      "tier": "Auto-download",
+      "raw": 53,
+      "kept": 36,
+      "train": 29,
+      "eval": 7,
+      "avg_siglip_pos": 0.1127,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "crop_stubble_fire",
+      "tier": "Auto-download",
+      "raw": 59,
+      "kept": 37,
+      "train": 30,
+      "eval": 7,
+      "avg_siglip_pos": 0.1299,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_tap_flush",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 38,
+      "train": 30,
+      "eval": 8,
+      "avg_siglip_pos": 0.0982,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_ration_shop",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 38,
+      "train": 30,
+      "eval": 8,
+      "avg_siglip_pos": 0.1075,
+      "in_top10_prompt_rate": 0.895
+    },
+    {
+      "model_class": "broken_furniture",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 39,
+      "train": 31,
+      "eval": 8,
+      "avg_siglip_pos": 0.0678,
+      "in_top10_prompt_rate": 0.615
+    },
+    {
+      "model_class": "blocked_bus_bay",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0988,
+      "in_top10_prompt_rate": 0.925
+    },
+    {
+      "model_class": "blocked_exit",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0846,
+      "in_top10_prompt_rate": 0.8
+    },
+    {
+      "model_class": "blocked_wheelchair_path",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1091,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_canal",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1157,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_cctv",
+      "tier": "Auto-download",
+      "raw": 52,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0655,
+      "in_top10_prompt_rate": 0.9
+    },
+    {
+      "model_class": "broken_classroom_door",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0846,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_computer",
+      "tier": "Auto-download",
+      "raw": 69,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1121,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_crash_barrier",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1173,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_fan_light",
+      "tier": "Auto-download",
+      "raw": 52,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0979,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_fume_hood",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1241,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_geyser",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0894,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_lift",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0882,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "broken_public_tap",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1065,
+      "in_top10_prompt_rate": 0.95
+    },
+    {
+      "model_class": "broken_railing",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0959,
+      "in_top10_prompt_rate": 0.875
+    },
+    {
+      "model_class": "broken_solar_light",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.105,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_speed_breaker",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.119,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "broken_sports_equipment",
+      "tier": "Auto-download",
+      "raw": 59,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0692,
+      "in_top10_prompt_rate": 0.9
+    },
+    {
+      "model_class": "broken_window",
+      "tier": "Auto-download",
+      "raw": 55,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0741,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "burnt_meter_box",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1203,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "construction_dust",
+      "tier": "Auto-download",
+      "raw": 57,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1058,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "contaminated_food",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.086,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_books",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1184,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_bridge",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1055,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "damaged_bus_stop",
+      "tier": "Auto-download",
+      "raw": 60,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.112,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "damaged_college_bus",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1145,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_court",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0763,
+      "in_top10_prompt_rate": 0.9
+    },
+    {
+      "model_class": "damaged_crematorium",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.09,
+      "in_top10_prompt_rate": 0.9
+    },
+    {
+      "model_class": "damaged_divider",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0942,
+      "in_top10_prompt_rate": 0.75
+    },
+    {
+      "model_class": "damaged_gym_equipment",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1065,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_lab_equipment",
+      "tier": "Auto-download",
+      "raw": 58,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0836,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "damaged_panchayat_building",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1168,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "damaged_parking",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0843,
+      "in_top10_prompt_rate": 0.85
+    },
+    {
+      "model_class": "damaged_water_tank",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1122,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "dangerous_tree",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.094,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "dirty_tap_water",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1135,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "dirty_toilet",
+      "tier": "Auto-download",
+      "raw": 52,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1111,
+      "in_top10_prompt_rate": 0.95
+    },
+    {
+      "model_class": "dirty_utensils",
+      "tier": "Auto-download",
+      "raw": 63,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.111,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "dirty_water_container",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.086,
+      "in_top10_prompt_rate": 0.875
+    },
+    {
+      "model_class": "dirty_water_cooler",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.072,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "dry_tap",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0611,
+      "in_top10_prompt_rate": 0.875
+    },
+    {
+      "model_class": "e_waste",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1329,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "faded_road_marking",
+      "tier": "Auto-download",
+      "raw": 91,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1168,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "footpath_encroachment",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1148,
+      "in_top10_prompt_rate": 0.95
+    },
+    {
+      "model_class": "garbage_burning",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1196,
+      "in_top10_prompt_rate": 0.95
+    },
+    {
+      "model_class": "illegal_hoarding",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0889,
+      "in_top10_prompt_rate": 0.8
+    },
+    {
+      "model_class": "illegal_power_hook",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1143,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "illegal_sand_mining",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1324,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "illegal_tree_cutting",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1135,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "illegal_water_connection",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1092,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "injured_animal",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1088,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "kitchen_garbage",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.068,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "lake_encroachment",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1153,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "light_off_night",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0763,
+      "in_top10_prompt_rate": 0.8
+    },
+    {
+      "model_class": "missing_safety_gear",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0591,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "no_ramp",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0565,
+      "in_top10_prompt_rate": 0.9
+    },
+    {
+      "model_class": "no_soap",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0689,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "open_road_work",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0979,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "overflowing_septic",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1164,
+      "in_top10_prompt_rate": 0.875
+    },
+    {
+      "model_class": "overgrown_vegetation",
+      "tier": "Auto-download",
+      "raw": 66,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0889,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "polluted_waterbody",
+      "tier": "Auto-download",
+      "raw": 60,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1113,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "projector_not_working",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1197,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "sewage_into_waterbody",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1197,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "signal_not_working",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0884,
+      "in_top10_prompt_rate": 0.925
+    },
+    {
+      "model_class": "stray_dog_pack",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1214,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "streetlight_on_daytime",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1014,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "uncovered_food",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0676,
+      "in_top10_prompt_rate": 0.975
+    },
+    {
+      "model_class": "unhygienic_kitchen",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.1118,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "unlabelled_chemicals",
+      "tier": "Auto-download",
+      "raw": 54,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0845,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "water_leak",
+      "tier": "Auto-download",
+      "raw": 62,
+      "kept": 40,
+      "train": 32,
+      "eval": 8,
+      "avg_siglip_pos": 0.0907,
+      "in_top10_prompt_rate": 0.875
+    },
+    {
+      "model_class": "open_manhole",
+      "tier": "Partial",
+      "raw": 62,
+      "kept": 44,
+      "train": 35,
+      "eval": 9,
+      "avg_siglip_pos": 0.1037,
+      "in_top10_prompt_rate": 0.795
+    },
+    {
+      "model_class": "abandoned_vehicle",
+      "tier": "Partial",
+      "raw": 92,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1099,
+      "in_top10_prompt_rate": 0.979
+    },
+    {
+      "model_class": "blocked_drain",
+      "tier": "Partial",
+      "raw": 64,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1057,
+      "in_top10_prompt_rate": 0.812
+    },
+    {
+      "model_class": "broken_gate_wall",
+      "tier": "Partial",
+      "raw": 69,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.0837,
+      "in_top10_prompt_rate": 0.792
+    },
+    {
+      "model_class": "broken_pathway",
+      "tier": "Partial",
+      "raw": 94,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.108,
+      "in_top10_prompt_rate": 0.938
+    },
+    {
+      "model_class": "choked_nullah",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.133,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "collapsed_wall",
+      "tier": "Partial",
+      "raw": 68,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1135,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "construction_debris",
+      "tier": "Partial",
+      "raw": 68,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1024,
+      "in_top10_prompt_rate": 0.958
+    },
+    {
+      "model_class": "damaged_footpath",
+      "tier": "Partial",
+      "raw": 72,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1208,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_school_building",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1117,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damaged_village_road",
+      "tier": "Partial",
+      "raw": 88,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1151,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "damp_wall_mould",
+      "tier": "Partial",
+      "raw": 73,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1174,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "dangerous_building",
+      "tier": "Partial",
+      "raw": 69,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.0893,
+      "in_top10_prompt_rate": 0.979
+    },
+    {
+      "model_class": "dirty_corridor",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.0926,
+      "in_top10_prompt_rate": 0.938
+    },
+    {
+      "model_class": "expired_extinguisher",
+      "tier": "Partial",
+      "raw": 68,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.0761,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "illegal_posters",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.0909,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "missing_drain_cover",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1301,
+      "in_top10_prompt_rate": 0.979
+    },
+    {
+      "model_class": "overflowing_bin",
+      "tier": "Partial",
+      "raw": 62,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1189,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "overflowing_drain",
+      "tier": "Partial",
+      "raw": 58,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1152,
+      "in_top10_prompt_rate": 0.979
+    },
+    {
+      "model_class": "pest_infestation",
+      "tier": "Partial",
+      "raw": 62,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.0982,
+      "in_top10_prompt_rate": 0.979
+    },
+    {
+      "model_class": "road_cave_in",
+      "tier": "Partial",
+      "raw": 74,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1171,
+      "in_top10_prompt_rate": 0.938
+    },
+    {
+      "model_class": "spoiled_food",
+      "tier": "Partial",
+      "raw": 98,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1032,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "stray_cattle",
+      "tier": "Partial",
+      "raw": 68,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1435,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "wires_touching_trees",
+      "tier": "Partial",
+      "raw": 61,
+      "kept": 48,
+      "train": 38,
+      "eval": 10,
+      "avg_siglip_pos": 0.1237,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "fallen_pole",
+      "tier": "Ready",
+      "raw": 67,
+      "kept": 57,
+      "train": 47,
+      "eval": 10,
+      "avg_siglip_pos": 0.0979,
+      "in_top10_prompt_rate": 0.807
+    },
+    {
+      "model_class": "fallen_tree",
+      "tier": "Ready",
+      "raw": 63,
+      "kept": 59,
+      "train": 49,
+      "eval": 10,
+      "avg_siglip_pos": 0.0894,
+      "in_top10_prompt_rate": 0.898
+    },
+    {
+      "model_class": "damaged_transformer",
+      "tier": "Ready",
+      "raw": 112,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.1128,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "dead_animal",
+      "tier": "Ready",
+      "raw": 91,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.0939,
+      "in_top10_prompt_rate": 0.883
+    },
+    {
+      "model_class": "exposed_wiring",
+      "tier": "Ready",
+      "raw": 102,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.1006,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "garbage_pile",
+      "tier": "Ready",
+      "raw": 93,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.1125,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "illegal_parking",
+      "tier": "Ready",
+      "raw": 93,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.1203,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "pothole",
+      "tier": "Ready",
+      "raw": 111,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.1446,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "road_crack",
+      "tier": "Ready",
+      "raw": 97,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.1221,
+      "in_top10_prompt_rate": 1.0
+    },
+    {
+      "model_class": "stagnant_water",
+      "tier": "Ready",
+      "raw": 85,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.0998,
+      "in_top10_prompt_rate": 0.983
+    },
+    {
+      "model_class": "vandalised_property",
+      "tier": "Ready",
+      "raw": 112,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.0541,
+      "in_top10_prompt_rate": 0.383
+    },
+    {
+      "model_class": "waterlogging",
+      "tier": "Ready",
+      "raw": 88,
+      "kept": 60,
+      "train": 50,
+      "eval": 10,
+      "avg_siglip_pos": 0.1107,
+      "in_top10_prompt_rate": 1.0
+    }
+  ]
+}

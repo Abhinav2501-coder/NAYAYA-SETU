@@ -1,0 +1,93 @@
+# Nyaya Setu – Fusion, Policy & Privacy Rules
+# Config-driven so District <-> College swaps require zero code changes.
+
+thresholds:
+  auto_accept_confidence: 0.70     # Matches FCAW Router gate (< 0.70 -> HUMAN_REVIEW)
+  top_k: 3
+  vlm_fallback_threshold: 0.70     # Only call Tier-2 VLM (if enabled) below this confidence
+
+privacy:
+  blur_faces_before_classify: true
+  blur_kernel_scale: 0.35          # Proportional to face bbox width (strong irreversible blur)
+  blur_min_kernel: 31
+  hash_after_blur_only: true       # SHA-256 & dHash computed strictly on blurred image
+  face_confidence_threshold: 0.55
+
+sensitive_blocklist:
+  # NEVER run image classification on these categories (Shield Mode -> Human Review)
+  categories:
+    - harassment
+    - sexual_harassment
+    - ragging
+    - corruption
+    - bribery
+    - discrimination
+    - caste_discrimination
+    - staff_misconduct
+    - abuse
+    - assault
+    - threat
+    - extortion
+    - sensitive
+    - identity_hiding
+  action: SHIELD_MODE_HUMAN_REVIEW
+
+exif_rules:
+  night_hours: [19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5]   # 7 PM - 5:59 AM
+  day_hours: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]  # 7 AM - 5:59 PM
+  low_brightness_threshold: 75.0    # Mean grayscale luminance (0-255)
+  high_brightness_threshold: 115.0
+
+mushkil_rules:
+  # Classes where a single photo alone is NOT sufficient; trigger auxiliary signals / human review
+  time_sensitive:
+    light_off_night:
+      prefer: night
+      boost: 0.08
+      penalty_mismatch: -0.15
+      note: "Requires timestamp / night brightness verification"
+    streetlight_on_daytime:
+      prefer: day
+      boost: 0.08
+      penalty_mismatch: -0.15
+      note: "Requires daytime timestamp verification"
+    signal_not_working:
+      note: "Single photo cannot prove signal is off vs between cycles"
+  ocr_sensitive:
+    expired_extinguisher:
+      keywords: ["exp", "expiry", "refill", "due", "valid", "test"]
+      note: "OCR checks printed expiry/refill date; officer verifies gauge"
+    unlabelled_chemicals:
+      note: "Check whether bottle label text is legible or missing"
+  policy_illegal_always_review:
+    - illegal_parking
+    - illegal_water_connection
+    - illegal_power_hook
+    - illegal_hoarding
+    - illegal_construction
+    - illegal_sand_mining
+    - illegal_tree_cutting
+  policy_illegal_note: "Legality depends on permits/zones — AI detects scene only; officer decides"
+  text_confirm_recommended:
+    - dry_tap
+    - dirty_tap_water
+    - broken_geyser
+    - projector_not_working
+    - broken_cctv
+    - damaged_college_bus
+
+text_boost:
+  # Lightweight keyword overlap boost when citizen provides a text/voice draft alongside photo
+  max_boost: 0.14
+  per_keyword_boost: 0.05
+
+vlm_fallback:
+  enabled_by_env: true
+  # Set GEMINI_API_KEY (or GROQ_API_KEY) to enable Tier-2 blurred-image-only fallback
+  gemini_model: "gemini-2.5-flash"
+  groq_model: "meta-llama/llama-4-scout-17b-16e-instruct"
+  timeout_seconds: 12
+
+hierarchical_fusion:
+  # Soft group probability blend: score = (1 - beta) * class_score + beta * group_score
+  group_blend_beta: 0.18

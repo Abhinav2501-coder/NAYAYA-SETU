@@ -1,0 +1,724 @@
+backbone: google/siglip-base-patch16-224
+negative_prompts:
+- a cartoon drawing or illustration or icon
+- a text poster infographic meme or screenshot
+- a portrait selfie headshot of a person
+- a blank white image or logo watermark
+class_prompts:
+  abandoned_vehicle:
+  - a photo of abandoned vehicle
+  - a mobile phone photo showing abandoned or burnt vehicle on road
+  - an Indian civic or campus photo of abandoned or burnt vehicle on road
+  - real world photo documenting abandoned vehicle
+  - street view evidence of abandoned vehicle in India
+  biomedical_waste:
+  - a photo of biomedical waste
+  - a mobile phone photo showing syringes, gloves, medical waste dumped
+  - an Indian civic or campus photo of syringes, gloves, medical waste dumped
+  - real world photo documenting biomedical waste
+  blocked_bus_bay:
+  - a photo of blocked bus bay
+  - a mobile phone photo showing blocked bus bay / unsafe parking
+  - an Indian civic or campus photo of blocked bus bay / unsafe parking
+  - real world photo documenting blocked bus bay
+  blocked_drain:
+  - a photo of a storm drain or gutter grate physically choked and stuffed with plastic
+    bottles and solid trash
+  - solid litter leaves and silt clogging a roadside drainage grate blocking water
+    flow
+  - a blocked concrete street gutter jammed full of garbage bags and debris
+  blocked_exit:
+  - a photo of blocked exit
+  - a mobile phone photo showing blocked emergency exit
+  - an Indian civic or campus photo of blocked emergency exit
+  - real world photo documenting blocked exit
+  blocked_wheelchair_path:
+  - a photo of blocked wheelchair path
+  - a mobile phone photo showing footpath blocked for wheelchairs
+  - an Indian civic or campus photo of footpath blocked for wheelchairs
+  - real world photo documenting blocked wheelchair path
+  broken_canal:
+  - a photo of broken canal
+  - a mobile phone photo showing broken irrigation canal
+  - an Indian civic or campus photo of broken irrigation canal
+  - real world photo documenting broken canal
+  broken_cctv:
+  - a photo of broken cctv
+  - a mobile phone photo showing broken or non-working cctv camera
+  - an Indian civic or campus photo of broken or non-working cctv camera
+  - real world photo documenting broken cctv
+  broken_classroom_door:
+  - a photo of a broken wooden classroom door with damaged hinge panel or broken lock
+  - a cracked or detached wooden room door inside a school or college building
+  - damaged classroom door frame or splintered door wood
+  broken_computer:
+  - a photo of broken computer
+  - a mobile phone photo showing broken computer or monitor
+  - an Indian civic or campus photo of broken computer or monitor
+  - real world photo documenting broken computer
+  broken_crash_barrier:
+  - a photo of broken crash barrier
+  - a mobile phone photo showing broken crash barrier on highway/bridge
+  - an Indian civic or campus photo of broken crash barrier on highway/bridge
+  - real world photo documenting broken crash barrier
+  - street view evidence of broken crash barrier in India
+  broken_fan_light:
+  - a photo of broken fan light
+  - a mobile phone photo showing broken fan, light or switchboard
+  - an Indian civic or campus photo of broken fan, light or switchboard
+  - real world photo documenting broken fan light
+  - a photo showing broken ac or fan in classroom
+  broken_fume_hood:
+  - a photo of broken fume hood
+  - a mobile phone photo showing broken fume hood
+  - an Indian civic or campus photo of broken fume hood
+  - real world photo documenting broken fume hood
+  broken_furniture:
+  - a photo of broken furniture
+  - a mobile phone photo showing broken bed, cupboard, door or lock
+  - an Indian civic or campus photo of broken bed, cupboard, door or lock
+  - real world photo documenting broken furniture
+  - a photo showing broken bench, desk or chair
+  broken_gate_wall:
+  - a photo of a broken rusted iron compound gate or collapsed entrance wall
+  - damaged metal campus boundary gate hanging off hinges
+  - broken concrete boundary wall attached to an entrance gate
+  broken_geyser:
+  - a photo of broken geyser
+  - a mobile phone photo showing broken geyser
+  - an Indian civic or campus photo of broken geyser
+  - real world photo documenting broken geyser
+  broken_lift:
+  - a photo of broken lift
+  - a mobile phone photo showing broken lift door or buttons
+  - an Indian civic or campus photo of broken lift door or buttons
+  - real world photo documenting broken lift
+  broken_pathway:
+  - a photo of broken pathway
+  - a mobile phone photo showing broken pathway or stairs
+  - an Indian civic or campus photo of broken pathway or stairs
+  - real world photo documenting broken pathway
+  broken_public_tap:
+  - a photo of a broken outdoor public drinking water tap or rusted iron hand pump
+    on an Indian street
+  - a damaged municipal standpost faucet with broken handle or disconnected nozzle
+  - a broken community water tap outdoors
+  broken_railing:
+  - a photo of a broken bent metal staircase handrail or balcony railing
+  - missing rusted steel balustrade bars along indoor or outdoor stairs
+  - damaged safety handrail on a staircase or ramp
+  broken_solar_light:
+  - a photo of broken solar light
+  - a mobile phone photo showing broken solar streetlight
+  - an Indian civic or campus photo of broken solar streetlight
+  - real world photo documenting broken solar light
+  broken_speed_breaker:
+  - a close up photo of a broken crumbling painted speed bump or speed breaker hump
+    across an asphalt road
+  - a damaged worn out concrete road hump with cracked yellow and black stripes
+  - a deteriorated broken speed breaker in the middle of an Indian street
+  broken_sports_equipment:
+  - a photo of broken sports equipment
+  - a mobile phone photo showing broken goalpost, net or equipment
+  - an Indian civic or campus photo of broken goalpost, net or equipment
+  - real world photo documenting broken sports equipment
+  broken_stall_door:
+  - a photo of broken stall door
+  - a mobile phone photo showing missing door or broken lock on stall
+  - an Indian civic or campus photo of missing door or broken lock on stall
+  - real world photo documenting broken stall door
+  broken_tactile_paving:
+  - a photo of cracked broken yellow tactile paving tiles on a footpath
+  - damaged blind accessibility warning strip blocks on a sidewalk
+  - loose missing yellow tactile floor tiles at a public walkway
+  - broken raised dot tactile pavement blocks for visually impaired
+  broken_tap_flush:
+  - a photo of broken tap flush
+  - a mobile phone photo showing broken tap, flush or shower
+  - an Indian civic or campus photo of broken tap, flush or shower
+  - real world photo documenting broken tap flush
+  broken_window:
+  - a photo of broken window
+  - a mobile phone photo showing broken window pane or mosquito net
+  - an Indian civic or campus photo of broken window pane or mosquito net
+  - real world photo documenting broken window
+  burnt_meter_box:
+  - a photo of burnt meter box
+  - a mobile phone photo showing sparking or burnt meter / junction box
+  - an Indian civic or campus photo of sparking or burnt meter / junction box
+  - real world photo documenting burnt meter box
+  ceiling_leak:
+  - a photo of ceiling leak
+  - a mobile phone photo showing leaking ceiling or roof
+  - an Indian civic or campus photo of leaking ceiling or roof
+  - real world photo documenting ceiling leak
+  - a photo showing leaking roof near shelves
+  choked_nullah:
+  - a photo of a wide open canal or nullah filled with floating plastic waste and
+    black silt
+  - a heavily polluted large urban drainage canal choked with garbage in India
+  - wide open water channel overflowing with solid waste and weeds
+  collapsed_wall:
+  - a photo of collapsed wall
+  - a mobile phone photo showing collapsed compound wall
+  - an Indian civic or campus photo of collapsed compound wall
+  - real world photo documenting collapsed wall
+  construction_debris:
+  - a photo of construction debris
+  - a mobile phone photo showing sand, bricks, debris dumped on road
+  - an Indian civic or campus photo of sand, bricks, debris dumped on road
+  - real world photo documenting construction debris
+  - street view evidence of construction debris in India
+  construction_dust:
+  - a photo of construction dust
+  - a mobile phone photo showing construction site without dust cover
+  - an Indian civic or campus photo of construction site without dust cover
+  - real world photo documenting construction dust
+  contaminated_food:
+  - a photo of contaminated food
+  - a mobile phone photo showing insects or hair in food
+  - an Indian civic or campus photo of insects or hair in food
+  - real world photo documenting contaminated food
+  crop_stubble_fire:
+  - a photo of crop stubble fire
+  - a mobile phone photo showing crop-stubble or field fire
+  - an Indian civic or campus photo of crop-stubble or field fire
+  - real world photo documenting crop stubble fire
+  damaged_board:
+  - a photo of damaged board
+  - a mobile phone photo showing damaged blackboard / whiteboard
+  - an Indian civic or campus photo of damaged blackboard / whiteboard
+  - real world photo documenting damaged board
+  damaged_books:
+  - a photo of damaged books
+  - a mobile phone photo showing damaged books
+  - an Indian civic or campus photo of damaged books
+  - real world photo documenting damaged books
+  damaged_bridge:
+  - a photo of damaged bridge
+  - a mobile phone photo showing cracked bridge / damaged culvert
+  - an Indian civic or campus photo of cracked bridge / damaged culvert
+  - real world photo documenting damaged bridge
+  - street view evidence of damaged bridge in India
+  damaged_bus_stop:
+  - a photo of damaged bus stop
+  - a mobile phone photo showing broken or blocked bus stop
+  - an Indian civic or campus photo of broken or blocked bus stop
+  - real world photo documenting damaged bus stop
+  - street view evidence of damaged bus stop in India
+  damaged_college_bus:
+  - a photo of damaged college bus
+  - a mobile phone photo showing broken seats or windows in college bus
+  - an Indian civic or campus photo of broken seats or windows in college bus
+  - real world photo documenting damaged college bus
+  damaged_court:
+  - a photo of damaged court
+  - a mobile phone photo showing damaged court or turf
+  - an Indian civic or campus photo of damaged court or turf
+  - real world photo documenting damaged court
+  damaged_crematorium:
+  - a photo of damaged crematorium
+  - a mobile phone photo showing damaged cemetery or crematorium
+  - an Indian civic or campus photo of damaged cemetery or crematorium
+  - real world photo documenting damaged crematorium
+  damaged_divider:
+  - a photo of a broken smashed concrete road divider median in the middle of a street
+  - damaged black and yellow painted highway median barrier blocks
+  - cracked knocked down concrete central divider separating traffic lanes
+  - broken road median curb on an Indian highway or city road
+  damaged_footpath:
+  - a photo of damaged footpath
+  - a mobile phone photo showing broken footpath / damaged paving
+  - an Indian civic or campus photo of broken footpath / damaged paving
+  - real world photo documenting damaged footpath
+  - street view evidence of damaged footpath in India
+  damaged_gym_equipment:
+  - a photo of damaged gym equipment
+  - a mobile phone photo showing damaged gym equipment
+  - an Indian civic or campus photo of damaged gym equipment
+  - real world photo documenting damaged gym equipment
+  damaged_lab_equipment:
+  - a photo of damaged lab equipment
+  - a mobile phone photo showing damaged or broken lab equipment
+  - an Indian civic or campus photo of damaged or broken lab equipment
+  - real world photo documenting damaged lab equipment
+  damaged_panchayat_building:
+  - a photo of a damaged village gram panchayat office building in India
+  - dilapidated rural municipal office building with peeling paint and cracks
+  - small cracked rural government office premises with signboard
+  damaged_park_equipment:
+  - a photo of damaged park equipment
+  - a mobile phone photo showing broken benches, swings, gym equipment
+  - an Indian civic or campus photo of broken benches, swings, gym equipment
+  - real world photo documenting damaged park equipment
+  damaged_parking:
+  - a photo of damaged parking
+  - a mobile phone photo showing damaged parking area
+  - an Indian civic or campus photo of damaged parking area
+  - real world photo documenting damaged parking
+  damaged_ration_shop:
+  - a photo of damaged ration shop
+  - a mobile phone photo showing damaged ration shop premises
+  - an Indian civic or campus photo of damaged ration shop premises
+  - real world photo documenting damaged ration shop
+  damaged_school_building:
+  - a photo of a dilapidated school building with classroom verandah and cracked roof
+  - damaged government primary school or anganwadi building in India
+  - crumbling school exterior wall with blackboard or painted educational murals
+  damaged_signboard:
+  - a photo of damaged signboard
+  - a mobile phone photo showing fallen, bent or missing road sign
+  - an Indian civic or campus photo of fallen, bent or missing road sign
+  - real world photo documenting damaged signboard
+  - street view evidence of damaged signboard in India
+  damaged_transformer:
+  - a photo of damaged transformer
+  - a mobile phone photo showing damaged transformer / open enclosure
+  - an Indian civic or campus photo of damaged transformer / open enclosure
+  - real world photo documenting damaged transformer
+  damaged_village_road:
+  - a photo of a muddy unpaved damaged village kuccha dirt road in rural India
+  - a rural countryside road with mud ruts puddles and broken gravel
+  - poor condition village lane surrounded by farms or rural houses
+  - unpaved rural mud road after rain in an Indian village
+  damaged_water_tank:
+  - a photo of damaged water tank
+  - a mobile phone photo showing cracked, leaking or open water tank
+  - an Indian civic or campus photo of cracked, leaking or open water tank
+  - real world photo documenting damaged water tank
+  - street view evidence of damaged water tank in India
+  damp_wall_mould:
+  - a photo of damp wall mould
+  - a mobile phone photo showing damp walls, mould, peeling paint
+  - an Indian civic or campus photo of damp walls, mould, peeling paint
+  - real world photo documenting damp wall mould
+  dangerous_building:
+  - a photo of dangerous building
+  - a mobile phone photo showing cracked, leaning or dilapidated building
+  - an Indian civic or campus photo of cracked, leaning or dilapidated building
+  - real world photo documenting dangerous building
+  dangerous_tree:
+  - a photo of a standing dead dry or heavily leaning tree at risk of falling onto
+    a road or building
+  - a tilted hollow rotting tree trunk still standing upright but dangerously leaning
+  - hazardous leaning tree threatening houses power lines or cars
+  dead_animal:
+  - a photo of dead animal
+  - a mobile phone photo showing dead animal on road
+  - an Indian civic or campus photo of dead animal on road
+  - real world photo documenting dead animal
+  dirty_corridor:
+  - a photo of dirty corridor
+  - a mobile phone photo showing dirty corridor / garbage in common area
+  - an Indian civic or campus photo of dirty corridor / garbage in common area
+  - real world photo documenting dirty corridor
+  dirty_tap_water:
+  - a photo of dirty tap water
+  - a mobile phone photo showing discoloured or contaminated tap water
+  - an Indian civic or campus photo of discoloured or contaminated tap water
+  - real world photo documenting dirty tap water
+  - street view evidence of dirty tap water in India
+  dirty_toilet:
+  - a photo of dirty toilet
+  - a mobile phone photo showing dirty or broken public toilet
+  - an Indian civic or campus photo of dirty or broken public toilet
+  - real world photo documenting dirty toilet
+  - a photo showing dirty or choked toilet
+  dirty_utensils:
+  - a photo of dirty utensils
+  - a mobile phone photo showing dirty plates or utensils
+  - an Indian civic or campus photo of dirty plates or utensils
+  - real world photo documenting dirty utensils
+  dirty_water_container:
+  - a photo of dirty water container
+  - a mobile phone photo showing water stored in dirty container
+  - an Indian civic or campus photo of water stored in dirty container
+  - real world photo documenting dirty water container
+  dirty_water_cooler:
+  - a photo of dirty water cooler
+  - a mobile phone photo showing dirty, rusted or broken water cooler
+  - an Indian civic or campus photo of dirty, rusted or broken water cooler
+  - real world photo documenting dirty water cooler
+  dry_tap:
+  - a photo of dry tap
+  - a mobile phone photo showing dry public tap with empty pots
+  - an Indian civic or campus photo of dry public tap with empty pots
+  - real world photo documenting dry tap
+  - a photo showing dry tap / empty tank
+  - street view evidence of dry tap in India
+  e_waste:
+  - a photo of e waste
+  - a mobile phone photo showing electronic waste dumped in open
+  - an Indian civic or campus photo of electronic waste dumped in open
+  - real world photo documenting e waste
+  expired_extinguisher:
+  - a photo of expired extinguisher
+  - a mobile phone photo showing expired or empty fire extinguisher
+  - an Indian civic or campus photo of expired or empty fire extinguisher
+  - real world photo documenting expired extinguisher
+  exposed_wiring:
+  - a photo of exposed wiring
+  - a mobile phone photo showing hanging, exposed or broken wires
+  - an Indian civic or campus photo of hanging, exposed or broken wires
+  - real world photo documenting exposed wiring
+  - a photo showing exposed or burnt wiring / sockets
+  faded_road_marking:
+  - a photo of faded road marking
+  - a mobile phone photo showing faded zebra crossing or lane markings
+  - an Indian civic or campus photo of faded zebra crossing or lane markings
+  - real world photo documenting faded road marking
+  - street view evidence of faded road marking in India
+  fallen_pole:
+  - a photo of fallen pole
+  - a mobile phone photo showing fallen or leaning electric pole
+  - an Indian civic or campus photo of fallen or leaning electric pole
+  - real world photo documenting fallen pole
+  fallen_tree:
+  - a photo of fallen tree
+  - a mobile phone photo showing fallen tree or branch
+  - an Indian civic or campus photo of fallen tree or branch
+  - real world photo documenting fallen tree
+  - a photo showing fallen tree or branch on campus
+  footpath_encroachment:
+  - a photo of footpath encroachment
+  - a mobile phone photo showing hawkers / shops blocking footpath
+  - an Indian civic or campus photo of hawkers / shops blocking footpath
+  - real world photo documenting footpath encroachment
+  garbage_burning:
+  - a photo of garbage burning
+  - a mobile phone photo showing burning garbage or plastic
+  - an Indian civic or campus photo of burning garbage or plastic
+  - real world photo documenting garbage burning
+  garbage_pile:
+  - a photo of garbage pile
+  - a mobile phone photo showing garbage pile / open dumping
+  - an Indian civic or campus photo of garbage pile / open dumping
+  - real world photo documenting garbage pile
+  - a photo showing waste dumped on empty plot
+  illegal_construction:
+  - a photo of illegal construction
+  - a mobile phone photo showing unauthorised construction on public land
+  - an Indian civic or campus photo of unauthorised construction on public land
+  - real world photo documenting illegal construction
+  illegal_hoarding:
+  - a photo of illegal hoarding
+  - a mobile phone photo showing illegal hoardings and banners
+  - an Indian civic or campus photo of illegal hoardings and banners
+  - real world photo documenting illegal hoarding
+  illegal_parking:
+  - a photo of illegal parking
+  - a mobile phone photo showing vehicles parked on footpath
+  - an Indian civic or campus photo of vehicles parked on footpath
+  - real world photo documenting illegal parking
+  - street view evidence of illegal parking in India
+  illegal_posters:
+  - a photo of illegal posters
+  - a mobile phone photo showing posters / graffiti on public walls
+  - an Indian civic or campus photo of posters / graffiti on public walls
+  - real world photo documenting illegal posters
+  illegal_power_hook:
+  - a photo of illegal power hook
+  - a mobile phone photo showing illegal hooking on electric pole
+  - an Indian civic or campus photo of illegal hooking on electric pole
+  - real world photo documenting illegal power hook
+  illegal_sand_mining:
+  - a photo of illegal sand mining
+  - a mobile phone photo showing sand mining pits / trucks at riverbank
+  - an Indian civic or campus photo of sand mining pits / trucks at riverbank
+  - real world photo documenting illegal sand mining
+  illegal_tree_cutting:
+  - a photo of illegal tree cutting
+  - a mobile phone photo showing fresh stumps from tree cutting
+  - an Indian civic or campus photo of fresh stumps from tree cutting
+  - real world photo documenting illegal tree cutting
+  illegal_water_connection:
+  - a photo of illegal water connection
+  - a mobile phone photo showing tampered pipe / illegal tapping
+  - an Indian civic or campus photo of tampered pipe / illegal tapping
+  - real world photo documenting illegal water connection
+  - street view evidence of illegal water connection in India
+  industrial_pollution:
+  - a photo of industrial pollution
+  - a mobile phone photo showing factory smoke or effluent discharge
+  - an Indian civic or campus photo of factory smoke or effluent discharge
+  - real world photo documenting industrial pollution
+  injured_animal:
+  - a photo of injured animal
+  - a mobile phone photo showing injured stray animal
+  - an Indian civic or campus photo of injured stray animal
+  - real world photo documenting injured animal
+  kitchen_garbage:
+  - a photo of kitchen garbage
+  - a mobile phone photo showing garbage near cooking area
+  - an Indian civic or campus photo of garbage near cooking area
+  - real world photo documenting kitchen garbage
+  lake_encroachment:
+  - a photo of lake encroachment
+  - a mobile phone photo showing encroachment on lake / nullah
+  - an Indian civic or campus photo of encroachment on lake / nullah
+  - real world photo documenting lake encroachment
+  light_off_night:
+  - a photo of light off night
+  - a mobile phone photo showing streetlight off at night
+  - an Indian civic or campus photo of streetlight off at night
+  - real world photo documenting light off night
+  - a photo showing campus streetlight not working
+  missing_drain_cover:
+  - a photo of missing drain cover
+  - a mobile phone photo showing broken or missing drain grating
+  - an Indian civic or campus photo of broken or missing drain grating
+  - real world photo documenting missing drain cover
+  - street view evidence of missing drain cover in India
+  missing_safety_gear:
+  - a photo of missing safety gear
+  - a mobile phone photo showing no goggles, gloves or first-aid box
+  - an Indian civic or campus photo of no goggles, gloves or first-aid box
+  - real world photo documenting missing safety gear
+  no_ramp:
+  - a photo of no ramp
+  - a mobile phone photo showing no ramp at public building
+  - an Indian civic or campus photo of no ramp at public building
+  - real world photo documenting no ramp
+  - a photo showing no ramp or lift for differently-abled students
+  no_soap:
+  - a photo of no soap
+  - a mobile phone photo showing empty or missing soap dispenser
+  - an Indian civic or campus photo of empty or missing soap dispenser
+  - real world photo documenting no soap
+  open_manhole:
+  - a photo of an open uncovered round manhole hole exposing a dark pit on a road
+  - a missing manhole cover leaving a dangerous open circular shaft in the street
+  - an open underground sewer chamber with cover removed, not overflowing water
+  open_road_work:
+  - a photo of open road work
+  - a mobile phone photo showing dug-up road / open trench left unfinished
+  - an Indian civic or campus photo of dug-up road / open trench left unfinished
+  - real world photo documenting open road work
+  - street view evidence of open road work in India
+  overflowing_bin:
+  - a photo of overflowing bin
+  - a mobile phone photo showing overflowing garbage bin
+  - an Indian civic or campus photo of overflowing garbage bin
+  - real world photo documenting overflowing bin
+  overflowing_drain:
+  - a photo of dirty sewage water actively spilling and overflowing out of a drain
+    onto the street
+  - liquid wastewater gushing and flooding out from an overflowing sewer onto an asphalt
+    road
+  - active sewage overflow spreading foul water across a lane in India
+  overflowing_septic:
+  - a photo of overflowing septic
+  - a mobile phone photo showing overflowing septic tank
+  - an Indian civic or campus photo of overflowing septic tank
+  - real world photo documenting overflowing septic
+  overgrown_vegetation:
+  - a photo of overgrown vegetation
+  - a mobile phone photo showing overgrown grass or bushes
+  - an Indian civic or campus photo of overgrown grass or bushes
+  - real world photo documenting overgrown vegetation
+  overloaded_socket:
+  - a photo of overloaded socket
+  - a mobile phone photo showing overloaded extension board
+  - an Indian civic or campus photo of overloaded extension board
+  - real world photo documenting overloaded socket
+  pest_infestation:
+  - a photo of pest infestation
+  - a mobile phone photo showing rats, cockroaches, bedbugs, termites
+  - an Indian civic or campus photo of rats, cockroaches, bedbugs, termites
+  - real world photo documenting pest infestation
+  polluted_waterbody:
+  - a photo of polluted waterbody
+  - a mobile phone photo showing algae-covered or polluted lake/pond
+  - an Indian civic or campus photo of algae-covered or polluted lake/pond
+  - real world photo documenting polluted waterbody
+  - street view evidence of polluted waterbody in India
+  pothole:
+  - a photo of pothole
+  - a mobile phone photo showing pothole on road
+  - an Indian civic or campus photo of pothole on road
+  - real world photo documenting pothole
+  - street view evidence of pothole in India
+  projector_not_working:
+  - a photo of projector not working
+  - a mobile phone photo showing projector or screen not working
+  - an Indian civic or campus photo of projector or screen not working
+  - real world photo documenting projector not working
+  road_cave_in:
+  - a photo of road cave in
+  - a mobile phone photo showing road cave-in / sinkhole
+  - an Indian civic or campus photo of road cave-in / sinkhole
+  - real world photo documenting road cave in
+  - street view evidence of road cave in in India
+  road_crack:
+  - a photo of road crack
+  - a mobile phone photo showing cracks on road surface
+  - an Indian civic or campus photo of cracks on road surface
+  - real world photo documenting road crack
+  - street view evidence of road crack in India
+  sewage_into_waterbody:
+  - a photo of a concrete drain pipe pouring dark sewage wastewater directly into
+    a river or lake
+  - raw wastewater outlet actively discharging foul liquid into a pond or river
+  - sewage stream entering a waterbody from a pipe outfall in India
+  signal_not_working:
+  - a photo of signal not working
+  - a mobile phone photo showing traffic signal off or damaged
+  - an Indian civic or campus photo of traffic signal off or damaged
+  - real world photo documenting signal not working
+  - street view evidence of signal not working in India
+  spoiled_food:
+  - a close up photo of moldy rotten stale cooked food or bread on a plate
+  - discoloured spoiled food with fungus inside a bowl or tray
+  - bad inedible stale meal showing visible decay or mold
+  stagnant_water:
+  - a photo of stagnant water
+  - a mobile phone photo showing stagnant water / mosquito breeding spot
+  - an Indian civic or campus photo of stagnant water / mosquito breeding spot
+  - real world photo documenting stagnant water
+  stray_cattle:
+  - a photo of stray cattle
+  - a mobile phone photo showing stray cattle on road
+  - an Indian civic or campus photo of stray cattle on road
+  - real world photo documenting stray cattle
+  stray_dog_pack:
+  - a photo of stray dog pack
+  - a mobile phone photo showing dog pack near school / bus stop
+  - an Indian civic or campus photo of dog pack near school / bus stop
+  - real world photo documenting stray dog pack
+  streetlight_on_daytime:
+  - a photo of streetlight on daytime
+  - a mobile phone photo showing streetlight on during the day
+  - an Indian civic or campus photo of streetlight on during the day
+  - real world photo documenting streetlight on daytime
+  uncovered_food:
+  - a photo of uncovered food
+  - a mobile phone photo showing food left uncovered
+  - an Indian civic or campus photo of food left uncovered
+  - real world photo documenting uncovered food
+  unhygienic_kitchen:
+  - a photo of a filthy greasy dirty commercial kitchen floor stove and stained walls
+  - messy unhygienic canteen cooking area with grime and clutter
+  - unsanitary restaurant kitchen interior needing cleaning
+  unlabelled_chemicals:
+  - a photo of unlabelled chemicals
+  - a mobile phone photo showing unlabelled or open chemical bottles
+  - an Indian civic or campus photo of unlabelled or open chemical bottles
+  - real world photo documenting unlabelled chemicals
+  vandalised_property:
+  - a photo of intentionally vandalised smashed public property such as a broken statue
+    monument or defaced bench
+  - damaged public infrastructure with smashed fixtures or defaced civic statue
+  - vandalism on a public bus shelter statue or municipal sign
+  water_leak:
+  - a photo of water leak
+  - a mobile phone photo showing burst or leaking water pipeline
+  - an Indian civic or campus photo of burst or leaking water pipeline
+  - real world photo documenting water leak
+  - a photo showing leaking pipe / wet floor
+  - street view evidence of water leak in India
+  waterlogging:
+  - a photo of waterlogging
+  - a mobile phone photo showing waterlogged road or underpass
+  - an Indian civic or campus photo of waterlogged road or underpass
+  - real world photo documenting waterlogging
+  - a photo showing waterlogging on campus
+  - street view evidence of waterlogging in India
+  wires_touching_trees:
+  - a photo of wires touching trees
+  - a mobile phone photo showing electric wires touching trees
+  - an Indian civic or campus photo of electric wires touching trees
+  - real world photo documenting wires touching trees
+group_prompts:
+  district::Accessibility:
+  - a photo of a accessibility issue in a district
+  - public grievance photo related to accessibility
+  - evidence of a problem involving accessibility
+  district::Animals:
+  - a photo of a animals issue in a district
+  - public grievance photo related to animals
+  - evidence of a problem involving animals
+  district::Buildings & Public Property:
+  - a photo of a buildings & public property issue in a district
+  - public grievance photo related to buildings & public property
+  - evidence of a problem involving buildings & public property
+  district::Electricity:
+  - a photo of a electricity issue in a district
+  - public grievance photo related to electricity
+  - evidence of a problem involving electricity
+  district::Encroachment & Illegal Activity:
+  - a photo of a encroachment & illegal activity issue in a district
+  - public grievance photo related to encroachment & illegal activity
+  - evidence of a problem involving encroachment & illegal activity
+  district::Environment:
+  - a photo of a environment issue in a district
+  - public grievance photo related to environment
+  - evidence of a problem involving environment
+  district::Roads & Transport:
+  - a photo of a roads & transport issue in a district
+  - public grievance photo related to roads & transport
+  - evidence of a problem involving roads & transport
+  district::Rural:
+  - a photo of a rural issue in a district
+  - public grievance photo related to rural
+  - evidence of a problem involving rural
+  district::Sanitation & Health:
+  - a photo of a sanitation & health issue in a district
+  - public grievance photo related to sanitation & health
+  - evidence of a problem involving sanitation & health
+  district::Water & Drainage:
+  - a photo of a water & drainage issue in a district
+  - public grievance photo related to water & drainage
+  - evidence of a problem involving water & drainage
+  college::Accessibility:
+  - a photo of a accessibility issue in a college
+  - public grievance photo related to accessibility
+  - evidence of a problem involving accessibility
+  college::Campus:
+  - a photo of a campus issue in a college
+  - public grievance photo related to campus
+  - evidence of a problem involving campus
+  college::Classrooms:
+  - a photo of a classrooms issue in a college
+  - public grievance photo related to classrooms
+  - evidence of a problem involving classrooms
+  college::Hostel:
+  - a photo of a hostel issue in a college
+  - public grievance photo related to hostel
+  - evidence of a problem involving hostel
+  college::Labs:
+  - a photo of a labs issue in a college
+  - public grievance photo related to labs
+  - evidence of a problem involving labs
+  college::Library:
+  - a photo of a library issue in a college
+  - public grievance photo related to library
+  - evidence of a problem involving library
+  college::Mess & Canteen:
+  - a photo of a mess & canteen issue in a college
+  - public grievance photo related to mess & canteen
+  - evidence of a problem involving mess & canteen
+  college::Safety:
+  - a photo of a safety issue in a college
+  - public grievance photo related to safety
+  - evidence of a problem involving safety
+  college::Sports:
+  - a photo of a sports issue in a college
+  - public grievance photo related to sports
+  - evidence of a problem involving sports
+  college::Transport:
+  - a photo of a transport issue in a college
+  - public grievance photo related to transport
+  - evidence of a problem involving transport
+  college::Washrooms:
+  - a photo of a washrooms issue in a college
+  - public grievance photo related to washrooms
+  - evidence of a problem involving washrooms
+ood_negative_prompts:
+- a clean normal undamaged empty asphalt road in good condition
+- a clean well maintained empty classroom or office or hostel room
+- a clean spotless bathroom toilet sink or kitchen
+- a portrait selfie headshot photo of a smiling person or group of people
+- a screenshot of a mobile phone app website code or document page
+- a meme cartoon drawing logo illustration or poster graphic
+- a plain blank solid color wall or completely dark black empty image
+- a random everyday object like a coffee mug laptop pen book or food selfie

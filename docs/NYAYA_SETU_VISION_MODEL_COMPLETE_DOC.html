@@ -1,0 +1,438 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<title>Nyaya Setu Vision Model Documentation</title>
+<style>body{font-family:Arial,sans-serif;max-width:1100px;margin:24px auto;padding:0 18px;color:#111;line-height:1.45;}
+h1{border-bottom:3px solid #4c1d95;padding-bottom:6px;color:#2e1065;}
+h2{margin-top:28px;color:#4c1d95;border-bottom:1px solid #ddd;padding-bottom:4px;}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:12px;}
+th,td{border:1px solid #bbb;padding:5px 7px;text-align:left;}
+th{background:#ede9fe;color:#1e1b4b;}
+code{background:#f3f4f6;padding:1px 4px;border-radius:3px;font-size:92%;}
+pre{background:#18181b;color:#f4f4f5;padding:12px;border-radius:6px;overflow-x:auto;}
+pre code{background:none;color:inherit;padding:0;}
+blockquote{border-left:4px solid #7c3aed;margin:12px 0;padding:6px 12px;background:#f5f3ff;}</style></head><body>
+<h1>NYAYA SETU — Image Detection AI Model (Complete Technical Documentation)</h1>
+<p><strong>Project:</strong> Nyaya Setu — Agentic AI Grievance Redressal Ecosystem (HackFusion 4)  </p>
+<p><strong>Team:</strong> CharCoal  </p>
+<p><strong>Document Date:</strong> 22 December 2026  </p>
+<p><strong>Current Deployed Version:</strong> <code>v1.2-rival-boost-mlp-ensemble</code>  </p>
+<p><strong>Hardware Used:</strong> MacBook Air, Apple M4 Chip, 16 GB RAM (21 GiB free disk at start)  </p>
+<p><strong>Runtime Target:</strong> Web App (React 19 + FastAPI) &amp; Mobile App (REST API; future ONNX/MobileCLIP)  </p>
+<hr>
+<h2>1. Executive Summary</h2>
+<p>Nyaya Setu ke liye ek <strong>privacy-first, domain-aware civic &amp; campus image detection system</strong> end-to-end build, clean, train, optimize, aur verify kiya gaya hai — jo <strong>135 domain labels</strong> (<strong>77 District + 58 College</strong>) ko <strong>119 unique model classes</strong> par cover karta hai, bina kisi starved/empty class ke.</p>
+<table><thead><tr><th>Key Metric</th><th>Value (Final <code>v1.2</code>, Untouched 1,004-Image Holdout)</th></tr></thead><tbody>
+<tr><td><strong>Base Vision Model</strong></td><td><code>google/siglip-base-patch16-224</code> (frozen backbone, FP16 on Apple Silicon <code>mps</code>)</td></tr>
+<tr><td><strong>Trained Classification Head</strong></td><td>Ensemble: <strong>30.0% Zero-Shot Prompt Centroids + 52.5% Regularized Linear Probe + 17.5% 2-Layer <code>MLP(512)</code></strong></td></tr>
+<tr><td><strong>Total Domain Labels / Unique Classes</strong></td><td><strong>135 labels</strong> (77 District, 58 College) → <strong>119 unique classes</strong> (76 District, 52 College, 9 shared)</td></tr>
+<tr><td><strong>Total Clean Unique Images (Final)</strong></td><td><strong>5,451 images</strong> (<strong>4,447 train originals</strong> + <strong>1,004 untouched eval holdout</strong>)</td></tr>
+<tr><td><strong>Effective Training Views (4× Domain-Safe Aug)</strong></td><td><strong>17,788 views</strong> (4,447 originals + 13,341 augmented train-only views)</td></tr>
+<tr><td><strong>Overall Top-1 Accuracy (Domain-Filtered)</strong></td><td><strong>83.2%</strong> <em>(vs 64.4% Global Zero-Shot baseline)</em></td></tr>
+<tr><td><strong>Overall Top-3 Accuracy (Domain-Filtered)</strong></td><td><strong>93.9%</strong> <em>(College: <strong>96.7%</strong>, District: <strong>92.7%</strong>)</em></td></tr>
+<tr><td><strong>Macro-F1 / Weighted-F1</strong></td><td><strong>0.831 / 0.829</strong></td></tr>
+<tr><td><strong>Macro Precision / Macro Recall</strong></td><td><strong>0.853 / 0.832</strong></td></tr>
+<tr><td><strong>Auto-Accept Gate (<code>confidence ≥ 0.70</code>)</strong></td><td><strong>93.1% Precision</strong> on <strong>73.7% Coverage</strong> <em>(College: <strong>94.7% Prec / 82.6% Cov</strong>, District: <strong>92.1% Prec / 69.6% Cov</strong>)</em></td></tr>
+<tr><td><strong>OOD / Invalid Photo False-Reject Rate</strong></td><td><strong>0.50%</strong> (blank walls / screenshots cleanly rejected)</td></tr>
+<tr><td><strong>Inference Speed (M4 Air <code>mps</code>)</strong></td><td><strong>~29–32 ms/image</strong> steady-state (<strong>43.2 ms</strong> avg incl. warm-up)</td></tr>
+<tr><td><strong>Deployable Head Size / Peak RAM</strong></td><td><strong>2.45 MB</strong> (<code>classifier_head.npz</code>) / <strong>1,590 MB</strong> peak RSS</td></tr>
+<tr><td><strong>Privacy &amp; Safety</strong></td><td>YuNet face blur (<code>227 KB</code>) → EXIF strip → SHA-256 &amp; dHash → Shield Mode blocklist → FCAW 0.70 gate</td></tr>
+</tbody></table>
+<hr>
+<h2>2. Problem Start, Constraints &amp; Label Selection</h2>
+<h3>2.1 Starting Point</h3>
+<ul>
+<li><strong>Input Specification:</strong> User-provided Excel workbook (<code>Labels</code> sheet: 135 rows across 2 domains, <code>Sources</code> sheet: 17 reference datasets) + HackFusion 4 PPT architecture (React 19, FastAPI, LangGraph, Groq <code>gpt-oss-120b</code>, FCAW scoring <code>&lt; 0.70 → human review</code>, SHA-256 ledger, District ↔ College config swap).</li>
+<li><strong>Time &amp; Compute Constraint:</strong> Same-day hackathon build on <strong>MacBook Air M4 (16 GB RAM, fanless)</strong> with <strong>21 GiB free disk space</strong> (90% full at start).</li>
+<li><strong>Environment Setup:</strong> System Python was <code>3.14.6</code>; created a lean <strong>Python 3.12.16 <code>.venv</code></strong> using <code>uv</code> (~1.0 GB) to guarantee prebuilt ARM64 wheels for PyTorch, OpenCV, scikit-learn, and Transformers.</li>
+<li><strong>No External Gated Keys Available:</strong> Kaggle (<code>~/.kaggle</code>), Roboflow, HF, Gemini, and Groq API keys were not set in the local environment — so open/direct multi-query Indian web imagery (matching the workbook&#x27;s <code>Search keywords</code> column) was used for prototype data collection, keeping total disk usage tiny (<strong>1.3 GB total project</strong>).</li>
+</ul>
+<h3>2.2 Domain-Wise &amp; Group-Wise Label Distribution</h3>
+<table><thead><tr><th>Domain</th><th>Total Labels</th><th>Unique Model Classes</th><th>Train Originals</th><th>4× Train Views</th><th>Eval Holdout</th><th>Total Unique Images</th></tr></thead><tbody>
+<tr><td><strong>District</strong></td><td>77</td><td>76</td><td>3,045</td><td>12,180</td><td>654</td><td>3,699</td></tr>
+<tr><td><strong>College</strong></td><td>58</td><td>52</td><td>1,761</td><td>7,044</td><td>430</td><td>2,191</td></tr>
+<tr><td><em>Shared (both domains)</em></td><td><em>—</em></td><td><em>9</em></td><td><em>359</em></td><td><em>1,436</em></td><td><em>80</em></td><td><em>439</em></td></tr>
+<tr><td><strong>Grand Total (Unique)</strong></td><td><strong>135</strong></td><td><strong>119</strong></td><td><strong>4,447</strong></td><td><strong>17,788</strong></td><td><strong>1,004</strong></td><td><strong>5,451</strong></td></tr>
+</tbody></table>
+<p><em>(Check: <code>76 + 52 - 9 = 119</code> unique classes; <code>3,045 + 1,761 - 359 = 4,447</code> train originals; <code>654 + 430 - 80 = 1,004</code> eval holdout images.)</em></p>
+<h4>Group-Wise Breakdown — District (10 Groups)</h4>
+<table><thead><tr><th>Group</th><th>Unique Classes</th><th>Train Originals</th><th>Eval Holdout</th></tr></thead><tbody>
+<tr><td>Accessibility</td><td>3</td><td>111</td><td>22</td></tr>
+<tr><td>Animals</td><td>3</td><td>102</td><td>26</td></tr>
+<tr><td>Buildings &amp; Public Property</td><td>7</td><td>292</td><td>64</td></tr>
+<tr><td>Electricity</td><td>8</td><td>313</td><td>72</td></tr>
+<tr><td>Encroachment &amp; Illegal Activity</td><td>6</td><td>186</td><td>46</td></tr>
+<tr><td>Environment</td><td>6</td><td>235</td><td>50</td></tr>
+<tr><td>Roads &amp; Transport</td><td>16</td><td>659</td><td>141</td></tr>
+<tr><td>Rural</td><td>5</td><td>192</td><td>42</td></tr>
+<tr><td>Sanitation &amp; Health</td><td>9</td><td>342</td><td>78</td></tr>
+<tr><td>Water &amp; Drainage</td><td>14</td><td>663</td><td>123</td></tr>
+</tbody></table>
+<h4>Group-Wise Breakdown — College (10 Groups)</h4>
+<table><thead><tr><th>Group</th><th>Unique Classes</th><th>Train Originals</th><th>Eval Holdout</th></tr></thead><tbody>
+<tr><td>Accessibility</td><td>2</td><td>64</td><td>16</td></tr>
+<tr><td>Campus</td><td>7</td><td>289</td><td>66</td></tr>
+<tr><td>Classrooms</td><td>5</td><td>164</td><td>37</td></tr>
+<tr><td>Hostel</td><td>11</td><td>373</td><td>92</td></tr>
+<tr><td>Labs</td><td>6</td><td>210</td><td>50</td></tr>
+<tr><td>Library</td><td>3</td><td>84</td><td>21</td></tr>
+<tr><td>Mess &amp; Canteen</td><td>7</td><td>230</td><td>58</td></tr>
+<tr><td>Safety</td><td>6</td><td>198</td><td>50</td></tr>
+<tr><td>Sports</td><td>3</td><td>96</td><td>24</td></tr>
+<tr><td>Transport</td><td>2</td><td>64</td><td>16</td></tr>
+<tr><td>Washrooms</td><td>6</td><td>186</td><td>47</td></tr>
+</tbody></table>
+<h3>2.3 Cross-Domain Label Merges (135 → 119 Unique Classes, 16 Duplicates Saved)</h3>
+<table><thead><tr><th>Unique <code>model_class</code></th><th>Merged Original Labels</th><th>Domain(s)</th></tr></thead><tbody>
+<tr><td><code>broken_fan_light</code></td><td>broken_fan_light, broken_ac_fan</td><td>College</td></tr>
+<tr><td><code>broken_furniture</code></td><td>broken_hostel_furniture, broken_bench, library_furniture</td><td>College</td></tr>
+<tr><td><code>ceiling_leak</code></td><td>ceiling_leak, library_roof_leak</td><td>College</td></tr>
+<tr><td><code>dirty_toilet</code></td><td>dirty_public_toilet, dirty_toilet</td><td>College + District</td></tr>
+<tr><td><code>dry_tap</code></td><td>dry_tap, no_water</td><td>College + District</td></tr>
+<tr><td><code>exposed_wiring</code></td><td>exposed_wires, exposed_wiring, lab_exposed_wiring</td><td>College + District</td></tr>
+<tr><td><code>fallen_tree</code></td><td>fallen_tree, campus_fallen_tree</td><td>College + District</td></tr>
+<tr><td><code>garbage_pile</code></td><td>garbage_pile, open_plot_dumping, campus_garbage</td><td>College + District</td></tr>
+<tr><td><code>light_off_night</code></td><td>streetlight_not_working, campus_light_not_working, unlit_area</td><td>College + District</td></tr>
+<tr><td><code>no_ramp</code></td><td>no_ramp, no_ramp_or_lift</td><td>College + District</td></tr>
+<tr><td><code>water_leak</code></td><td>pipeline_leak, washroom_leak</td><td>College + District</td></tr>
+<tr><td><code>waterlogging</code></td><td>waterlogging, campus_waterlogging</td><td>College + District</td></tr>
+</tbody></table>
+<h3>2.4 Data Status Tiers (From Excel Workbook)</h3>
+<table><thead><tr><th>Tier</th><th>Unique Classes</th><th>Train Originals</th><th>Eval Holdout</th><th>Target Clean Images (Initial)</th></tr></thead><tbody>
+<tr><td><strong><code>Ready</code></strong></td><td>13</td><td>657</td><td>127</td><td>Up to 60</td></tr>
+<tr><td><strong><code>Partial</code></strong></td><td>27</td><td>1,123</td><td>258</td><td>Up to 48</td></tr>
+<tr><td><strong><code>Auto-download</code></strong></td><td>79</td><td>2,667</td><td>619</td><td>Up to 40</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>119</strong></td><td><strong>4,447</strong></td><td><strong>1,004</strong></td><td>Min 26 clean (0 starved!)</td></tr>
+</tbody></table>
+<h3>2.5 Special Rules — <code>Mushkil</code> (20 Labels) &amp; Sensitive Blocklist</h3>
+<ul>
+<li><strong>20 <code>Mushkil</code> labels</strong> (single photo alone cannot prove operational fault or legality):</li>
+<li style='margin-left:20px'><em>District (12):</em> <code>signal_not_working</code>, <code>illegal_parking</code>, <code>illegal_water_connection</code>, <code>dry_tap</code>, <code>dirty_tap_water</code>, <code>streetlight_not_working</code>, <code>streetlight_on_daytime</code>, <code>illegal_power_hook</code>, <code>illegal_hoarding</code>, <code>illegal_construction</code>, <code>illegal_sand_mining</code>, <code>illegal_tree_cutting</code>.</li>
+<li style='margin-left:20px'><em>College (8):</em> <code>broken_geyser</code>, <code>no_water</code>, <code>projector_not_working</code>, <code>campus_light_not_working</code>, <code>expired_extinguisher</code>, <code>unlit_area</code>, <code>broken_cctv</code>, <code>damaged_college_bus</code>.</li>
+<li style='margin-left:20px'><strong>Handling:</strong> All 7 <code>illegal_*</code> labels, OCR-sensitive labels (<code>expired_extinguisher</code>, <code>unlabelled_chemicals</code>), and <code>Mushkil</code> classes <strong>always</strong> route to <code>HUMAN_REVIEW_RECOMMENDED</code> with context signals.</li>
+<li><strong>NOT FOR IMAGE DETECTION (Shield Mode Blocklist):</strong> <code>harassment</code>, <code>sexual_harassment</code>, <code>ragging</code>, <code>corruption</code>, <code>bribery</code>, <code>discrimination</code>, <code>caste_discrimination</code>, <code>staff_misconduct</code>, <code>abuse</code>, <code>assault</code>, <code>threat</code>, <code>extortion</code>, <code>sensitive</code>, <code>identity_hiding</code> → <strong>never enter vision classification</strong> (<code>SHIELD_MODE_HUMAN_REVIEW</code>, <code>classification_skipped: true</code>).</li>
+<li><strong>Person/Face Rule:</strong> Faces are irreversibly blurred via OpenCV <strong>YuNet</strong> before classification, hashing, storage, or optional VLM escalation.</li>
+</ul>
+<hr>
+<h2>3. Dataset Collection &amp; Cleaning Pipeline</h2>
+<h3>3.1 Why NOT 200 Raw Images × 135 Labels = 27,000 Images?</h3>
+<ul>
+<li>Downloading &amp; manually cleaning 27,000 noisy web images in a single hackathon evening would have consumed 4–6+ hours and risked filling up the MacBook Air&#x27;s 21 GiB free disk.</li>
+<li><strong>Smart Strategy:</strong> Collect <strong>30–60 clean, verified, India-relevant images per unique class</strong>, deduplicate &amp; filter aggressively using <strong>SigLIP self-consistency</strong>, split <strong>first</strong>, then apply <strong>4× domain-safe train-only augmentation</strong> into <strong>cached embeddings (51 MB instead of ~8–10 GB of JPEGs)</strong>.</li>
+</ul>
+<h3>3.2 Exact Sourcing Notes (Transparency)</h3>
+<ul>
+<li>Workbook <code>Sources</code> tab listed 17 entries: 4 open/direct (<code>Urban-Anomaly</code> Zenodo, <code>BD3</code> GitHub, <code>Stagnant water</code> Mendeley, <code>TACO</code>), 11 key-gated (3 Kaggle + 4 direct Roboflow + 4 Roboflow searches), 1 registration-gated (<code>India Driving Dataset</code>), and 1 <code>download.py (web images)</code>.</li>
+<li>During initial probe: Zenodo API timed out (&gt;10s), BD3 GitHub contained only sample folder, and no Kaggle/Roboflow keys were configured. Therefore, <strong><code>scripts/02_fetch_datasets.py</code></strong> used <strong>DDGS (<code>ddgs.images</code>) + Bing (<code>icrawler</code> fallback)</strong> with the exact workbook <code>Search keywords</code> + expanded Indian civic/campus queries (<code>indianexpress</code>, <code>toiimg</code>, and open web sources), skipping watermarked stock sites (<code>shutterstock</code>, <code>gettyimages</code>, <code>istockphoto</code>, <code>alamy</code>, <code>dreamstime</code>, <code>123rf</code>, <code>vecteezy</code>, <code>depositphotos</code>, SVG).</li>
+<li><strong>License Note:</strong> Web-sourced prototype dataset for HackFusion 4 demo/POC. For public production rollout, replace/augment with officer-verified citizen uploads + licensed datasets (<code>Urban-Anomaly</code> CC BY 4.0, <code>Electric Pole Damages</code> CC BY 4.0).</li>
+</ul>
+<h3>3.3 Data Funnel (Step-by-Step Exact Counts)</h3>
+<table><thead><tr><th>Stage</th><th>Script</th><th>Raw / Input</th><th>Output Kept</th><th>Key Action</th></tr></thead><tbody>
+<tr><td><strong>1. Initial Fetch</strong></td><td><code>scripts/02_fetch_datasets.py</code></td><td>Multi-query web</td><td><strong>8,008 raw</strong></td><td>Avg 67.3/class, Min 51, Max 112 (<strong>0 classes &lt; 40</strong>); resized ≤512px JPEG (~42 KB avg)</td></tr>
+<tr><td><strong>2. SigLIP Clean + Dedup + Split</strong></td><td><code>scripts/03_clean_and_dedup.py</code></td><td>8,008 raw</td><td><strong>5,091 clean</strong></td><td>Removed <strong>2,917</strong> junk/poster/cartoon/portrait/duplicate images via SigLIP + global <code>dHash</code> + cosine <code>&gt;0.965</code> dedup; split <strong>4,087 train / 1,004 untouched eval</strong>; pruned <code>data/raw/</code></td></tr>
+<tr><td><strong>3. <code>v1.1</code> Weak-Class Boost (8 classes)</strong></td><td><code>scripts/07_boost_weak_and_ood.py</code></td><td>Sharpened queries</td><td><strong>+210 train orig</strong> (+840 views)</td><td>Added strictly to <code>data/clean/</code> with <code>dHash</code> + <code>eval_sim ≤ 0.90</code> anti-leakage guard → <strong>4,297 train orig / 17,188 views</strong></td></tr>
+<tr><td><strong>4. <code>v1.2</code> Rival-Filtered Boost (9 classes)</strong></td><td><code>scripts/08_weak_rival_boost.py</code></td><td>Rival-margin queries</td><td><strong>+150 train orig</strong> (+600 views)</td><td>Every candidate had to <strong>beat its closest confusion rival</strong> (<code>open_manhole</code> vs <code>overflowing_drain</code>, <code>blocked_drain</code> vs <code>overflowing_drain</code>, etc.) → <strong>4,447 train orig / 17,788 views</strong></td></tr>
+<tr><td><strong>Final Totals</strong></td><td>—</td><td>—</td><td><strong>5,451 unique clean</strong></td><td><strong>4,447 train originals (17,788 4× views)</strong> + <strong>1,004 untouched eval holdout</strong></td></tr>
+</tbody></table>
+<hr>
+<h2>4. Model Chosen &amp; What Was Actually Fine-Tuned</h2>
+<h3>4.1 Architecture Choice</h3>
+<ul>
+<li><strong>Backbone (Frozen Pretrained Vision-Language Model):</strong> <strong><code>google/siglip-base-patch16-224</code></strong> (~813 MB weights, FP16 on Apple Silicon <code>mps</code>, <code>768</code>-dim L2-normalized embeddings).</li>
+<li><strong>What WAS Trained / Tuned (Lightweight Head Ensemble — <code>2.45 MB</code>):</strong></li>
+</ul>
+<p>  1. <strong>Regularized Linear Probe</strong> (<code>LogisticRegression(C=14.0)</code>, weight <strong><code>52.5%</code></strong>) trained on <strong>17,788</strong> (4× augmented) cached embeddings.</p>
+<p>  2. <strong>2-Layer Non-Linear <code>MLP(512)</code> Neural Head</strong> (<code>768 → 512 → 119</code>, <code>LayerNorm</code> + <code>GELU</code> + <code>Dropout(0.35)</code> + <code>AdamW(lr=2e-3, wd=2e-2)</code> + <code>label_smoothing=0.05</code> + <code>CosineAnnealingLR</code>, 24 epochs, weight <strong><code>17.5%</code></strong>) trained on <strong>17,788</strong> views and exported as <strong>pure NumPy arrays</strong> (zero extra PyTorch overhead at runtime!).</p>
+<p>  3. <strong>Zero-Shot SigLIP Prompt Centroids</strong> (multi-prompt text averages per class, weight <strong><code>30.0%</code></strong>) — preserves strong generalization on rare/unseen real-world photos!</p>
+<p>  4. <strong>Domain Filter Mask</strong> (<code>district</code>: 76 classes OR <code>college</code>: 52 classes) + <strong>Temperature Calibration (<code>T=0.375</code>)</strong> selected via leak-free 5-fold CV.</p>
+<ul>
+<li><strong>Auxiliary Vision Model:</strong> OpenCV <strong>YuNet</strong> (<code>face_detection_yunet_2023mar.onnx</code>, <strong>227 KB</strong>) for mandatory face blurring.</li>
+</ul>
+<blockquote><strong>Honest Technical Note (Important for Judges):</strong> We did <strong>NOT</strong> run full end-to-end backpropagation on SigLIP&#x27;s 86M vision backbone locally on the fanless M4 Air — we kept SigLIP <strong>frozen</strong> as a foundation feature extractor and <strong>trained/tuned the classification heads (Linear Probe + 2-Layer MLP + Prompt Centroids + OOD gate + Temperature)</strong>. This gave <strong>83.2% Top-1 / 93.9% Top-3</strong> in minutes with zero catastrophic forgetting! Full <strong>LoRA backbone fine-tuning</strong> is the Stage 2 GPU upgrade.</blockquote>
+<hr>
+<h2>5. All Approaches Compared &amp; Optimization Techniques Chosen</h2>
+<h3>5.1 Approaches Evaluated</h3>
+<table><thead><tr><th>Approach</th><th>Description</th><th>Decision</th></tr></thead><tbody>
+<tr><td><strong>A — Pure Fine-Tuned CNN (<code>MobileNet</code>/<code>EfficientNet</code>/<code>YOLO-cls</code>)</strong></td><td>Train classifier on 200 raw images/class</td><td>❌ Rejected for Day-1 (noisy web data, 2–6 hr training, poor rare-class recall, no config-swap zero-shot)</td></tr>
+<tr><td><strong>B — Pure Zero-Shot (<code>SigLIP</code>)</strong></td><td>Text prompt similarity only, zero training</td><td>✅ Used as <strong>Baseline</strong> (64.4% global / 70.4% domain-filtered)</td></tr>
+<tr><td><strong>C1 — Cosine Prototype + Zero-Shot Fusion</strong></td><td>Mean train embedding per class + ZS blend</td><td>✅ Benchmarked (76.8% Top-1)</td></tr>
+<tr><td><strong>C2 — Linear Probe + 4× Aug + Zero-Shot Fusion</strong></td><td>LogisticRegression on 4× train embeddings + ZS</td><td>✅ Strong winner candidate (<code>82.7–83.1%</code> Top-1)</td></tr>
+<tr><td><strong>D — Soft Hierarchical Group Fusion</strong></td><td>Blend <code>Group</code> probability into <code>Class</code> probability</td><td>✅ Tested (<code>group_beta=0.08</code> in v1.0, <code>0.0</code> preferred by 5-fold CV in v1.1/v1.2 once data grew)</td></tr>
+<tr><td><strong>E — Optional Tier-2 Cloud VLM Fallback</strong></td><td>Gemini/Groq Vision strictly on blurred <code>&lt;0.70</code> images</td><td>✅ Built as <strong>offline-first toggleable hook</strong> (disabled unless API key set)</td></tr>
+<tr><td><strong>Final <code>v1.2</code> — Linear + <code>MLP(512)</code> + Zero-Shot Ensemble</strong></td><td>Non-linear MLP + Linear + ZS + Rival Boost + CV Calibration</td><td>🏆 <strong>DEPLOYED WINNER</strong> (<strong>83.2% Top-1 / 93.9% Top-3 / 0.831 mF1</strong>)</td></tr>
+</tbody></table>
+<h3>5.2 Exact Optimization Techniques Applied (10 Optimizations)</h3>
+<p>1. <strong>Domain-Aware Label Consolidation (<code>135 → 119</code>):</strong> Merged 16 cross-domain duplicate defects (e.g., <code>pipeline_leak</code> + <code>washroom_leak</code> → <code>water_leak</code>; <code>dirty_public_toilet</code> + <code>dirty_toilet</code> → <code>dirty_toilet</code>).</p>
+<p>2. <strong>Domain Filter Masking (<code>District</code> vs <code>College</code>):</strong> Cuts search space from 119 → 76 (District) or 52 (College) — instantly gave <strong>+6.0% Top-1</strong> on Zero-Shot!</p>
+<p>3. <strong>SigLIP Self-Consistency + Negative Filtering:</strong> Dropped 2,917 irrelevant/cartoon/screenshot/portrait/duplicate raw images automatically.</p>
+<p>4. <strong>Strict Split-First Zero-Leakage Protocol:</strong> Originals split into <code>data/clean/</code> vs <code>data/eval_holdout/</code> <strong>before</strong> any augmentation; global <code>dHash</code> + <code>eval_sim ≤ 0.90</code> guards block duplicates/near-duplicates across boosts.</p>
+<p>5. <strong>4× On-the-Fly Class-Aware Domain-Safe Augmentation:</strong> Per train image = 1 original + 3 realistic phone-camera views (h-flip, mild 80–94% crop/zoom, ±8° rotation, mild Gaussian blur / sharpness, JPEG q=52–78). <strong>Safety guards:</strong> <strong>NO vertical flip</strong> globally; <strong>NO color jitter</strong> on color-sensitive classes (<code>dirty_tap_water</code>, <code>spoiled_food</code>, <code>damp_wall_mould</code>, <code>polluted_waterbody</code>, etc.); <strong>NO brightness shift</strong> on daylight-sensitive classes (<code>light_off_night</code>, <code>streetlight_on_daytime</code>, <code>signal_not_working</code>).</p>
+<p>6. <strong>Cached Embedding Storage (<code>51 MB</code>):</strong> Stored L2-normalized embeddings instead of 17,788 augmented JPEGs — saved ~8–10 GB disk and cut every retrain experiment to <strong>~16 seconds</strong>!</p>
+<p>7. <strong>Rival-Filtered Targeted Data Boosting (<code>v1.2</code>):</strong> New candidates for weak classes were only accepted if they <strong>beat their closest confusion rival</strong> (<code>open_manhole</code> vs <code>overflowing_drain</code>, <code>blocked_drain</code> vs <code>overflowing_drain</code>, etc.).</p>
+<p>8. <strong>Leak-Free 5-Fold Stratified CV Hyperparameter &amp; Temperature Calibration:</strong> Selected <code>C</code>, ensemble weights <code>(w_zs, w_lp, w_mlp)</code>, and <code>temperature</code> strictly on <strong>train originals</strong> (zero peek into <code>eval_holdout/</code>!).</p>
+<p>9. <strong>Pure-NumPy Ensemble Export + Single Shared Backbone (FP16 <code>mps</code>):</strong> Entire fused head exported in <strong>2.45 MB <code>.npz</code></strong>; only 1 backbone loaded in RAM (<strong>~1.55 GB peak RSS</strong>, <strong>~29–32 ms steady latency</strong>).</p>
+<p>10. <strong>Safety Gates (<code>OOD</code> + <code>FCAW 0.70</code> + <code>YuNet</code> + <code>Shield Mode</code> + <code>EXIF/Text</code>):</strong> Rejects blank/screenshot/meme images (<code>0.50%</code> false-reject), blurs faces before hashing, strips EXIF, and routes uncertain / <code>illegal_*</code> / <code>Mushkil</code> cases to human review.</p>
+<hr>
+<h2>6. Before → After Progression (PPT-Ready Drishti-Style Comparison)</h2>
+<h3>6.1 Step-by-Step Model Evolution (All on Same <code>1,004</code> Untouched Eval Images)</h3>
+<table><thead><tr><th>Stage / Model</th><th>Top-1 Acc</th><th>Top-3 Acc</th><th>Macro-F1</th><th>Weighted-F1</th><th>Macro Prec</th><th>Macro Rec</th><th>Auto-Accept <code>@0.70</code> Prec</th><th>Auto-Accept <code>@0.70</code> Cov</th></tr></thead><tbody>
+<tr><td><code>Baseline B</code> Zero-Shot (Global 119)</td><td>64.4%</td><td>83.6%</td><td>0.635</td><td>0.633</td><td>0.673</td><td>0.645</td><td>—</td><td>0.0%</td></tr>
+<tr><td><code>Baseline B</code> Zero-Shot (Domain Filtered)</td><td>70.4%</td><td>88.8%</td><td>0.696</td><td>0.693</td><td>0.746</td><td>0.705</td><td>—</td><td>0.0%</td></tr>
+<tr><td><code>C1</code> Cosine Prototype + ZS Fusion</td><td>76.8%</td><td>89.4%</td><td>0.768</td><td>0.765</td><td>0.804</td><td>0.770</td><td>100.0%</td><td>0.7%</td></tr>
+<tr><td><code>C2</code> Linear Probe (Originals Only, No Aug)</td><td>81.2%</td><td>93.6%</td><td>0.814</td><td>0.811</td><td>0.841</td><td>0.813</td><td>98.5%</td><td>32.7%</td></tr>
+<tr><td><strong><code>V1.0</code></strong> Linear + 4× Aug + ZS + Group (<code>T=0.40</code>)</td><td>82.8%</td><td>94.2%</td><td>0.826</td><td>0.825</td><td>0.850</td><td>0.827</td><td>98.0%</td><td>44.2%</td></tr>
+<tr><td><strong><code>V1.1</code></strong> + Weak Boost 1 + OOD + CV Cal (<code>T=0.325</code>)</td><td>82.5%</td><td>93.8%</td><td>0.825</td><td>0.823</td><td>0.849</td><td>0.825</td><td>93.7%</td><td>71.2%</td></tr>
+<tr><td><code>V1.2</code> MLP(512) + ZS alone</td><td>82.3%</td><td>92.2%</td><td>0.820</td><td>0.819</td><td>0.838</td><td>0.823</td><td>91.8%</td><td>76.5%</td></tr>
+<tr><td><code>V1.2</code> Linear + ZS (rival-boosted data)</td><td>83.1%</td><td>93.4%</td><td>0.832</td><td>0.829</td><td>0.856</td><td>0.831</td><td>93.3%</td><td>72.5%</td></tr>
+<tr><td>🏆 <strong><code>V1.2</code> FINAL Ensemble (Lin+MLP+ZS, <code>T=0.375</code>)</strong></td><td><strong>83.2%</strong></td><td><strong>93.9%</strong></td><td><strong>0.831</strong></td><td><strong>0.829</strong></td><td><strong>0.853</strong></td><td><strong>0.832</strong></td><td><strong>93.1%</strong></td><td><strong>73.7%</strong></td></tr>
+</tbody></table>
+<h3>6.2 Overall Before (<code>Baseline</code>) vs After (<code>Final v1.2</code>) Highlight</h3>
+<table><thead><tr><th>Metric</th><th>Baseline (Zero-Shot 119)</th><th>Final <code>v1.2</code> (Optimized)</th><th>Improvement</th></tr></thead><tbody>
+<tr><td>Top-1 Accuracy</td><td>64.4%</td><td><strong>83.2%</strong></td><td><strong>+18.8 pts</strong></td></tr>
+<tr><td>Top-3 Accuracy</td><td>83.6%</td><td><strong>93.9%</strong></td><td><strong>+10.3 pts</strong></td></tr>
+<tr><td>Macro-F1</td><td>0.635</td><td><strong>0.831</strong></td><td><strong>+0.196</strong></td></tr>
+<tr><td>Weighted-F1</td><td>0.633</td><td><strong>0.829</strong></td><td><strong>+0.196</strong></td></tr>
+<tr><td>Macro Precision</td><td>0.673</td><td><strong>0.853</strong></td><td><strong>+0.180</strong></td></tr>
+<tr><td>Macro Recall</td><td>0.645</td><td><strong>0.832</strong></td><td><strong>+0.187</strong></td></tr>
+<tr><td>Auto-Accept Coverage (<code>@0.70</code>, &gt;93% Prec)</td><td>0.0%</td><td><strong>73.7%</strong></td><td><strong>+73.7 pts</strong></td></tr>
+<tr><td>OOD Invalid-Photo Reject Gate</td><td>None</td><td><strong>0.50% false-reject</strong></td><td>Added</td></tr>
+</tbody></table>
+<h3>6.3 Domain-Wise Before (<code>v1.1</code>) → After (<code>v1.2</code>)</h3>
+<table><thead><tr><th>Domain</th><th><code>v1.1</code> Top-1</th><th><strong><code>v1.2</code> Top-1</strong></th><th><code>v1.1</code> Top-3</th><th><strong><code>v1.2</code> Top-3</strong></th><th><code>v1.1</code> mF1</th><th><strong><code>v1.2</code> mF1</strong></th><th><code>v1.2</code> <code>@0.70</code> Prec / Cov</th></tr></thead><tbody>
+<tr><td><strong>District</strong></td><td>80.1%</td><td><strong>80.9%</strong></td><td>92.7%</td><td><strong>92.7%</strong></td><td>0.803</td><td><strong>0.810</strong></td><td><strong>92.1% / 69.6%</strong></td></tr>
+<tr><td><strong>College</strong></td><td>87.9%</td><td><strong>88.4%</strong></td><td>96.5%</td><td><strong>96.7%</strong></td><td>0.875</td><td><strong>0.879</strong></td><td><strong>94.7% / 82.6%</strong></td></tr>
+</tbody></table>
+<h3>6.4 Tier-Wise Results (Final <code>v1.2</code>, Fixed <code>labels=present_in_tier</code>)</h3>
+<table><thead><tr><th>Tier</th><th>Eval Images</th><th>Top-1 Acc</th><th>Top-3 Acc</th><th>Macro-F1</th><th>Macro Recall</th></tr></thead><tbody>
+<tr><td><strong>Ready</strong></td><td>127</td><td><strong>84.2%</strong></td><td><strong>93.7%</strong></td><td><strong>0.883</strong></td><td><strong>0.843</strong></td></tr>
+<tr><td><strong>Partial</strong></td><td>258</td><td><strong>79.5%</strong></td><td><strong>91.1%</strong></td><td><strong>0.839</strong></td><td><strong>0.792</strong></td></tr>
+<tr><td><strong>Auto-download</strong></td><td>619</td><td><strong>84.5%</strong></td><td><strong>95.2%</strong></td><td><strong>0.867</strong></td><td><strong>0.844</strong></td></tr>
+</tbody></table>
+<h3>6.5 Targeted Weak Classes: Before (<code>v1.0</code> / <code>v1.1</code>) → After (<code>v1.2</code>)</h3>
+<table><thead><tr><th>Class</th><th>Domain</th><th><code>v1.1</code> Recall</th><th><strong><code>v1.2</code> Recall</strong></th><th>Delta</th></tr></thead><tbody>
+<tr><td><code>open_manhole</code></td><td>District</td><td>22.2%</td><td><strong>44.4%</strong></td><td><strong>+22.2%</strong></td></tr>
+<tr><td><code>broken_classroom_door</code></td><td>College</td><td>50.0%</td><td><strong>62.5%</strong></td><td><strong>+12.5%</strong></td></tr>
+<tr><td><code>broken_public_tap</code></td><td>District</td><td>50.0%</td><td><strong>62.5%</strong></td><td><strong>+12.5%</strong></td></tr>
+<tr><td><code>blocked_drain</code></td><td>District</td><td>60.0%</td><td><strong>70.0%</strong></td><td><strong>+10.0%</strong></td></tr>
+<tr><td><code>overflowing_drain</code></td><td>District</td><td>40.0%</td><td><strong>50.0%</strong></td><td><strong>+10.0%</strong></td></tr>
+<tr><td><code>dangerous_tree</code></td><td>District</td><td>50.0%</td><td><strong>50.0%</strong></td><td>0.0%</td></tr>
+<tr><td><code>sewage_into_waterbody</code></td><td>District</td><td>50.0%</td><td><strong>50.0%</strong></td><td>0.0%</td></tr>
+<tr><td><code>broken_speed_breaker</code></td><td>District</td><td>37.5%</td><td><strong>37.5%</strong></td><td>0.0%</td></tr>
+<tr><td><code>vandalised_property</code></td><td>District</td><td>30.0%</td><td><strong>30.0%</strong></td><td>0.0%</td></tr>
+</tbody></table>
+<h3>6.6 Top Remaining Confusion Pairs (<code>v1.2</code>)</h3>
+<table><thead><tr><th>True Class</th><th>Predicted As</th><th>Count (out of 1,004 eval)</th></tr></thead><tbody>
+<tr><td><code>construction_debris</code></td><td><code>collapsed_wall</code></td><td>3</td></tr>
+<tr><td><code>broken_gate_wall</code></td><td><code>broken_railing</code></td><td>2</td></tr>
+<tr><td><code>broken_railing</code></td><td><code>broken_pathway</code></td><td>2</td></tr>
+<tr><td><code>broken_speed_breaker</code></td><td><code>illegal_parking</code></td><td>2</td></tr>
+<tr><td><code>broken_stall_door</code></td><td><code>dirty_toilet</code></td><td>2</td></tr>
+<tr><td><code>broken_tap_flush</code></td><td><code>dry_tap</code></td><td>2</td></tr>
+<tr><td><code>damaged_crematorium</code></td><td><code>collapsed_wall</code></td><td>2</td></tr>
+<tr><td><code>damaged_school_building</code></td><td><code>collapsed_wall</code></td><td>2</td></tr>
+<tr><td><code>damaged_village_road</code></td><td><code>road_crack</code></td><td>2</td></tr>
+<tr><td><code>dead_animal</code></td><td><code>stray_cattle</code></td><td>2</td></tr>
+</tbody></table>
+<h3>6.7 Best Performing Classes (Sample 100% Recall in <code>v1.2</code>)</h3>
+<table><thead><tr><th>Class</th><th>Tier</th><th>Eval n</th><th>Recall</th></tr></thead><tbody>
+<tr><td><code>waterlogging</code></td><td>Ready</td><td>10</td><td><strong>100.0%</strong></td></tr>
+<tr><td><code>stray_dog_pack</code></td><td>Auto-download</td><td>8</td><td><strong>100.0%</strong></td></tr>
+<tr><td><code>road_crack</code></td><td>Ready</td><td>10</td><td><strong>100.0%</strong></td></tr>
+<tr><td><code>road_cave_in</code></td><td>Partial</td><td>10</td><td><strong>100.0%</strong></td></tr>
+<tr><td><code>projector_not_working</code></td><td>Auto-download</td><td>8</td><td><strong>100.0%</strong></td></tr>
+<tr><td><code>pothole</code></td><td>Ready</td><td>10</td><td><strong>100.0%</strong></td></tr>
+<tr><td><code>polluted_waterbody</code></td><td>Auto-download</td><td>8</td><td><strong>100.0%</strong></td></tr>
+<tr><td><code>overgrown_vegetation</code></td><td>Auto-download</td><td>8</td><td><strong>100.0%</strong></td></tr>
+</tbody></table>
+<h3>6.8 System Efficiency &amp; Disk Footprint</h3>
+<table><thead><tr><th>Component</th><th>Size / Metric</th></tr></thead><tbody>
+<tr><td>Python <code>.venv</code> (ARM64 PyTorch + Transformers + OpenCV + FastAPI)</td><td>~1.0 GB</td></tr>
+<tr><td>Clean training originals (<code>data/clean/</code>, 4,447 JPEGs ≤512px)</td><td>~195 MB</td></tr>
+<tr><td>Untouched eval holdout (<code>data/eval_holdout/</code>, 1,004 JPEGs)</td><td>~44 MB</td></tr>
+<tr><td>Cached embeddings (<code>data/embeddings/</code>, 17,788 train + 1,004 eval)</td><td>~53 MB</td></tr>
+<tr><td>Deployable head (<code>models/classifier_head.npz</code>, Linear+MLP+ZS+OOD)</td><td><strong>2.45 MB</strong></td></tr>
+<tr><td>YuNet face blur model (<code>models/face_detection_yunet_2023mar.onnx</code>)</td><td><strong>227 KB</strong></td></tr>
+<tr><td>SigLIP base backbone (cached in HF hub)</td><td>813 MB</td></tr>
+<tr><td>Steady-state inference latency (M4 Air <code>mps</code>)</td><td><strong>~29–32 ms/image</strong> (avg 43.2 ms incl. warm-up)</td></tr>
+<tr><td>Peak RSS RAM</td><td><strong>1,590 MB (~1.55 GB)</strong></td></tr>
+</tbody></table>
+<hr>
+<h2>7. Production Safety, Privacy &amp; Integration Layer</h2>
+<ul>
+<li><strong>4 Clear Decision Statuses:</strong></li>
+</ul>
+<p>  1. <code>AUTO_SUGGESTED</code> (Green): <code>confidence ≥ 0.70</code>, passes OOD, non-sensitive, non-<code>Mushkil</code>.</p>
+<p>  2. <code>HUMAN_REVIEW_RECOMMENDED</code> (Yellow): <code>&lt; 0.70</code> OR <code>illegal_*</code> policy rule OR OCR class OR <code>Mushkil</code> class.</p>
+<p>  3. <code>NO_CLEAR_ISSUE_DETECTED</code> (Blue): OOD margin <code>&lt; 0.0147</code> or <code>best_issue_sim &lt; 0.0233</code> (rejects blank walls, screenshots, memes, clean scenes).</p>
+<p>  4. <code>SHIELD_MODE_HUMAN_REVIEW</code> (Red): Sensitive keyword/category (<code>ragging</code>, <code>harassment</code>, <code>corruption</code>, <code>bribery</code>, etc.) — <strong>classification skipped completely</strong>.</p>
+<ul>
+<li><strong>Privacy Pipeline Order:</strong> <code>EXIF-orient</code> → <code>Resize ≤640px</code> → <code>YuNet Face Pixelation + Gaussian Blur</code> → <code>Strip EXIF</code> → <code>SHA-256 + dHash on blurred image</code> → <code>Sensitive Blocklist Check</code> → <code>SigLIP Encode</code> → <code>OOD Check</code> → <code>Ensemble Inference</code> → <code>Context Fusion (Day/Night + Text Boost)</code> → <code>FCAW 0.70 Gate</code>.</li>
+<li><strong>Stress Test Verification Highlights:</strong></li>
+<li style='margin-left:20px'>Mild phone blur (<code>s1_pothole_mild_blur.jpg</code>): <strong><code>pothole</code> (98.0%)</strong> · <code>AUTO_SUGGESTED</code>.</li>
+<li style='margin-left:20px'>Heavy unrecognizable blur (<code>s2_pothole_heavy_blur.jpg</code>): <strong><code>33.7%</code> → <code>HUMAN_REVIEW_RECOMMENDED</code></strong> (safe abstention!).</li>
+<li style='margin-left:20px'>Dark night frame (<code>s3_garbage_dark_night.jpg</code>): <strong><code>garbage_pile</code> (83.9%)</strong> · <code>AUTO_SUGGESTED</code>.</li>
+<li style='margin-left:20px'>Blur + dark + WhatsApp JPEG q=22 (<code>s4_toilet_blur_low_quality.jpg</code>): <strong><code>dirty_toilet</code> (95.7%)</strong> · <code>AUTO_SUGGESTED</code>.</li>
+<li style='margin-left:20px'>Live multi-face privacy demo (<code>f3_dry_tap_HAS_FACE.jpg</code>): <strong>4 faces blurred live</strong> + <code>dry_tap</code> (95.7%) → <code>HUMAN_REVIEW_RECOMMENDED</code> (<code>Mushkil</code>).</li>
+<li style='margin-left:20px'>Safe night-blurred Shield Mode proxies (<code>n1</code>–<code>n3</code>): WITH <code>ragging</code> note/hint → <strong><code>SHIELD_MODE_HUMAN_REVIEW</code> (<code>skipped=True</code>)</strong>; photo-only → <strong><code>HUMAN_REVIEW_RECOMMENDED</code></strong>.</li>
+<li><strong>API Endpoints (Web App React 19 &amp; Mobile App Ready):</strong></li>
+<li style='margin-left:20px'><code>GET /</code> — Built-in accessible live demo uploader UI (<code>app/static/index.html</code>, offline-ready)</li>
+<li style='margin-left:20px'><code>GET /health</code> — Model/device/YuNet/OOD/VLM status</li>
+<li style='margin-left:20px'><code>GET /labels?domain=district|college</code> — Full domain label master</li>
+<li style='margin-left:20px'><code>POST /analyze-image</code> — Multipart upload (<code>file</code>, <code>domain</code>, optional <code>category_hint</code>, <code>text_draft</code>, <code>timestamp_override</code>, <code>include_blurred_base64</code>, <code>allow_vlm_fallback</code>)</li>
+<li style='margin-left:20px'><code>GET /docs</code> — Interactive Swagger UI</li>
+</ul>
+<hr>
+<h2>8. Exact Data Count Table — All 119 Unique Model Classes (A to Z)</h2>
+<p><em>(Every count below is read live from <code>data/clean/</code> and <code>data/eval_holdout/</code>. <code>4× Train Views = Train Orig × 4</code>.)</em></p>
+<table><thead><tr><th>#</th><th><code>model_class</code></th><th>Domain(s)</th><th>Group(s)</th><th>Mapped Label(s)</th><th>Tier</th><th>Mushkil</th><th>Raw Init</th><th>Boost v1.1</th><th>Boost v1.2</th><th>Train Orig</th><th>4× Train Views</th><th>Eval Holdout</th><th>Total Unique</th></tr></thead><tbody>
+<tr><td>1</td><td><code>abandoned_vehicle</code></td><td>District</td><td>Roads &amp; Transport</td><td>abandoned_vehicle</td><td>Partial</td><td>No</td><td>92</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>2</td><td><code>biomedical_waste</code></td><td>District</td><td>Sanitation &amp; Health</td><td>biomedical_waste</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>26</strong></td><td>104</td><td><strong>6</strong></td><td>32</td></tr>
+<tr><td>3</td><td><code>blocked_bus_bay</code></td><td>College</td><td>Transport</td><td>blocked_bus_bay</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>4</td><td><code>blocked_drain</code></td><td>District</td><td>Water &amp; Drainage</td><td>blocked_drain</td><td>Partial</td><td>No</td><td>64</td><td>25</td><td>20</td><td><strong>83</strong></td><td>332</td><td><strong>10</strong></td><td>93</td></tr>
+<tr><td>5</td><td><code>blocked_exit</code></td><td>College</td><td>Safety</td><td>blocked_exit</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>6</td><td><code>blocked_wheelchair_path</code></td><td>District</td><td>Accessibility</td><td>blocked_wheelchair_path</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>7</td><td><code>broken_canal</code></td><td>District</td><td>Rural</td><td>broken_canal</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>8</td><td><code>broken_cctv</code></td><td>College</td><td>Safety</td><td>broken_cctv</td><td>Auto-download</td><td>Yes</td><td>52</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>9</td><td><code>broken_classroom_door</code></td><td>College</td><td>Classrooms</td><td>broken_classroom_door</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>15</td><td><strong>47</strong></td><td>188</td><td><strong>8</strong></td><td>55</td></tr>
+<tr><td>10</td><td><code>broken_computer</code></td><td>College</td><td>Labs</td><td>broken_computer</td><td>Auto-download</td><td>No</td><td>69</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>11</td><td><code>broken_crash_barrier</code></td><td>District</td><td>Roads &amp; Transport</td><td>broken_crash_barrier</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>12</td><td><code>broken_fan_light</code></td><td>College</td><td>Classrooms, Hostel</td><td>broken_fan_light, broken_ac_fan</td><td>Auto-download</td><td>No</td><td>52</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>13</td><td><code>broken_fume_hood</code></td><td>College</td><td>Labs</td><td>broken_fume_hood</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>14</td><td><code>broken_furniture</code></td><td>College</td><td>Classrooms, Hostel, Library</td><td>broken_hostel_furniture, broken_bench, library_furniture</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>31</strong></td><td>124</td><td><strong>8</strong></td><td>39</td></tr>
+<tr><td>15</td><td><code>broken_gate_wall</code></td><td>College</td><td>Campus</td><td>broken_gate_wall</td><td>Partial</td><td>No</td><td>69</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>16</td><td><code>broken_geyser</code></td><td>College</td><td>Hostel</td><td>broken_geyser</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>17</td><td><code>broken_lift</code></td><td>College</td><td>Accessibility</td><td>broken_lift</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>18</td><td><code>broken_pathway</code></td><td>College</td><td>Campus</td><td>broken_pathway</td><td>Partial</td><td>No</td><td>94</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>19</td><td><code>broken_public_tap</code></td><td>District</td><td>Water &amp; Drainage</td><td>broken_public_tap</td><td>Auto-download</td><td>No</td><td>62</td><td>28</td><td>12</td><td><strong>72</strong></td><td>288</td><td><strong>8</strong></td><td>80</td></tr>
+<tr><td>20</td><td><code>broken_railing</code></td><td>College</td><td>Safety</td><td>broken_railing</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>21</td><td><code>broken_solar_light</code></td><td>District</td><td>Rural</td><td>broken_solar_light</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>22</td><td><code>broken_speed_breaker</code></td><td>District</td><td>Roads &amp; Transport</td><td>broken_speed_breaker</td><td>Auto-download</td><td>No</td><td>62</td><td>28</td><td>18</td><td><strong>78</strong></td><td>312</td><td><strong>8</strong></td><td>86</td></tr>
+<tr><td>23</td><td><code>broken_sports_equipment</code></td><td>College</td><td>Sports</td><td>broken_sports_equipment</td><td>Auto-download</td><td>No</td><td>59</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>24</td><td><code>broken_stall_door</code></td><td>College</td><td>Washrooms</td><td>broken_stall_door</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>28</strong></td><td>112</td><td><strong>7</strong></td><td>35</td></tr>
+<tr><td>25</td><td><code>broken_tactile_paving</code></td><td>District</td><td>Accessibility</td><td>broken_tactile_paving</td><td>Auto-download</td><td>No</td><td>51</td><td>23</td><td>0</td><td><strong>47</strong></td><td>188</td><td><strong>6</strong></td><td>53</td></tr>
+<tr><td>26</td><td><code>broken_tap_flush</code></td><td>College</td><td>Washrooms</td><td>broken_tap_flush</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>30</strong></td><td>120</td><td><strong>8</strong></td><td>38</td></tr>
+<tr><td>27</td><td><code>broken_window</code></td><td>College</td><td>Hostel</td><td>broken_window</td><td>Auto-download</td><td>No</td><td>55</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>28</td><td><code>burnt_meter_box</code></td><td>District</td><td>Electricity</td><td>burnt_meter_box</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>29</td><td><code>ceiling_leak</code></td><td>College</td><td>Hostel, Library</td><td>ceiling_leak, library_roof_leak</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>21</strong></td><td>84</td><td><strong>5</strong></td><td>26</td></tr>
+<tr><td>30</td><td><code>choked_nullah</code></td><td>District</td><td>Water &amp; Drainage</td><td>choked_nullah</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>31</td><td><code>collapsed_wall</code></td><td>District</td><td>Buildings &amp; Public Property</td><td>collapsed_wall</td><td>Partial</td><td>No</td><td>68</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>32</td><td><code>construction_debris</code></td><td>District</td><td>Roads &amp; Transport</td><td>construction_debris</td><td>Partial</td><td>No</td><td>68</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>33</td><td><code>construction_dust</code></td><td>District</td><td>Environment</td><td>construction_dust</td><td>Auto-download</td><td>No</td><td>57</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>34</td><td><code>contaminated_food</code></td><td>College</td><td>Mess &amp; Canteen</td><td>contaminated_food</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>35</td><td><code>crop_stubble_fire</code></td><td>District</td><td>Environment</td><td>crop_stubble_fire</td><td>Auto-download</td><td>No</td><td>59</td><td>0</td><td>0</td><td><strong>30</strong></td><td>120</td><td><strong>7</strong></td><td>37</td></tr>
+<tr><td>36</td><td><code>damaged_board</code></td><td>College</td><td>Classrooms</td><td>damaged_board</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>22</strong></td><td>88</td><td><strong>5</strong></td><td>27</td></tr>
+<tr><td>37</td><td><code>damaged_books</code></td><td>College</td><td>Library</td><td>damaged_books</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>38</td><td><code>damaged_bridge</code></td><td>District</td><td>Roads &amp; Transport</td><td>damaged_bridge</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>39</td><td><code>damaged_bus_stop</code></td><td>District</td><td>Roads &amp; Transport</td><td>damaged_bus_stop</td><td>Auto-download</td><td>No</td><td>60</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>40</td><td><code>damaged_college_bus</code></td><td>College</td><td>Transport</td><td>damaged_college_bus</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>41</td><td><code>damaged_court</code></td><td>College</td><td>Sports</td><td>damaged_court</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>42</td><td><code>damaged_crematorium</code></td><td>District</td><td>Buildings &amp; Public Property</td><td>damaged_crematorium</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>43</td><td><code>damaged_divider</code></td><td>District</td><td>Roads &amp; Transport</td><td>damaged_divider</td><td>Auto-download</td><td>No</td><td>62</td><td>28</td><td>0</td><td><strong>60</strong></td><td>240</td><td><strong>8</strong></td><td>68</td></tr>
+<tr><td>44</td><td><code>damaged_footpath</code></td><td>District</td><td>Roads &amp; Transport</td><td>damaged_footpath</td><td>Partial</td><td>No</td><td>72</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>45</td><td><code>damaged_gym_equipment</code></td><td>College</td><td>Sports</td><td>damaged_gym_equipment</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>46</td><td><code>damaged_lab_equipment</code></td><td>College</td><td>Labs</td><td>damaged_lab_equipment</td><td>Auto-download</td><td>No</td><td>58</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>47</td><td><code>damaged_panchayat_building</code></td><td>District</td><td>Rural</td><td>damaged_panchayat_building</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>48</td><td><code>damaged_park_equipment</code></td><td>District</td><td>Buildings &amp; Public Property</td><td>damaged_park_equipment</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>24</strong></td><td>96</td><td><strong>6</strong></td><td>30</td></tr>
+<tr><td>49</td><td><code>damaged_parking</code></td><td>College</td><td>Safety</td><td>damaged_parking</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>50</td><td><code>damaged_ration_shop</code></td><td>District</td><td>Rural</td><td>damaged_ration_shop</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>30</strong></td><td>120</td><td><strong>8</strong></td><td>38</td></tr>
+<tr><td>51</td><td><code>damaged_school_building</code></td><td>District</td><td>Buildings &amp; Public Property</td><td>damaged_school_building</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>52</td><td><code>damaged_signboard</code></td><td>District</td><td>Roads &amp; Transport</td><td>damaged_signboard</td><td>Ready</td><td>No</td><td>78</td><td>0</td><td>0</td><td><strong>27</strong></td><td>108</td><td><strong>7</strong></td><td>34</td></tr>
+<tr><td>53</td><td><code>damaged_transformer</code></td><td>District</td><td>Electricity</td><td>damaged_transformer</td><td>Ready</td><td>No</td><td>112</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>54</td><td><code>damaged_village_road</code></td><td>District</td><td>Rural</td><td>damaged_village_road</td><td>Partial</td><td>No</td><td>88</td><td>28</td><td>0</td><td><strong>66</strong></td><td>264</td><td><strong>10</strong></td><td>76</td></tr>
+<tr><td>55</td><td><code>damaged_water_tank</code></td><td>District</td><td>Water &amp; Drainage</td><td>damaged_water_tank</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>56</td><td><code>damp_wall_mould</code></td><td>College</td><td>Hostel</td><td>damp_wall_mould</td><td>Partial</td><td>No</td><td>73</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>57</td><td><code>dangerous_building</code></td><td>District</td><td>Buildings &amp; Public Property</td><td>dangerous_building</td><td>Partial</td><td>No</td><td>69</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>58</td><td><code>dangerous_tree</code></td><td>District</td><td>Environment</td><td>dangerous_tree</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>16</td><td><strong>48</strong></td><td>192</td><td><strong>8</strong></td><td>56</td></tr>
+<tr><td>59</td><td><code>dead_animal</code></td><td>District</td><td>Sanitation &amp; Health</td><td>dead_animal</td><td>Ready</td><td>No</td><td>91</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>60</td><td><code>dirty_corridor</code></td><td>College</td><td>Hostel</td><td>dirty_corridor</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>61</td><td><code>dirty_tap_water</code></td><td>District</td><td>Water &amp; Drainage</td><td>dirty_tap_water</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>62</td><td><code>dirty_toilet</code></td><td>College + District</td><td>Sanitation &amp; Health, Washrooms</td><td>dirty_public_toilet, dirty_toilet</td><td>Auto-download</td><td>No</td><td>52</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>63</td><td><code>dirty_utensils</code></td><td>College</td><td>Mess &amp; Canteen</td><td>dirty_utensils</td><td>Auto-download</td><td>No</td><td>63</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>64</td><td><code>dirty_water_container</code></td><td>College</td><td>Mess &amp; Canteen</td><td>dirty_water_container</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>65</td><td><code>dirty_water_cooler</code></td><td>College</td><td>Hostel</td><td>dirty_water_cooler</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>66</td><td><code>dry_tap</code></td><td>College + District</td><td>Washrooms, Water &amp; Drainage</td><td>dry_tap, no_water</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>67</td><td><code>e_waste</code></td><td>District</td><td>Sanitation &amp; Health</td><td>e_waste</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>68</td><td><code>expired_extinguisher</code></td><td>College</td><td>Safety</td><td>expired_extinguisher</td><td>Partial</td><td>Yes</td><td>68</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>69</td><td><code>exposed_wiring</code></td><td>College + District</td><td>Electricity, Hostel, Labs</td><td>exposed_wires, exposed_wiring, lab_exposed_wiring</td><td>Ready</td><td>No</td><td>102</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>70</td><td><code>faded_road_marking</code></td><td>District</td><td>Roads &amp; Transport</td><td>faded_road_marking</td><td>Auto-download</td><td>No</td><td>91</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>71</td><td><code>fallen_pole</code></td><td>District</td><td>Electricity</td><td>fallen_pole</td><td>Ready</td><td>No</td><td>67</td><td>0</td><td>0</td><td><strong>47</strong></td><td>188</td><td><strong>10</strong></td><td>57</td></tr>
+<tr><td>72</td><td><code>fallen_tree</code></td><td>College + District</td><td>Campus, Environment</td><td>fallen_tree, campus_fallen_tree</td><td>Ready</td><td>No</td><td>63</td><td>0</td><td>0</td><td><strong>49</strong></td><td>196</td><td><strong>10</strong></td><td>59</td></tr>
+<tr><td>73</td><td><code>footpath_encroachment</code></td><td>District</td><td>Encroachment &amp; Illegal Activity</td><td>footpath_encroachment</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>74</td><td><code>garbage_burning</code></td><td>District</td><td>Sanitation &amp; Health</td><td>garbage_burning</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>75</td><td><code>garbage_pile</code></td><td>College + District</td><td>Campus, Environment, Sanitation &amp; Health</td><td>garbage_pile, open_plot_dumping, campus_garbage</td><td>Ready</td><td>No</td><td>93</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>76</td><td><code>illegal_construction</code></td><td>District</td><td>Encroachment &amp; Illegal Activity</td><td>illegal_construction</td><td>Auto-download</td><td>Yes</td><td>61</td><td>0</td><td>0</td><td><strong>26</strong></td><td>104</td><td><strong>6</strong></td><td>32</td></tr>
+<tr><td>77</td><td><code>illegal_hoarding</code></td><td>District</td><td>Encroachment &amp; Illegal Activity</td><td>illegal_hoarding</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>78</td><td><code>illegal_parking</code></td><td>District</td><td>Roads &amp; Transport</td><td>illegal_parking</td><td>Ready</td><td>Yes</td><td>93</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>79</td><td><code>illegal_posters</code></td><td>District</td><td>Buildings &amp; Public Property</td><td>illegal_posters</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>80</td><td><code>illegal_power_hook</code></td><td>District</td><td>Electricity</td><td>illegal_power_hook</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>81</td><td><code>illegal_sand_mining</code></td><td>District</td><td>Encroachment &amp; Illegal Activity</td><td>illegal_sand_mining</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>82</td><td><code>illegal_tree_cutting</code></td><td>District</td><td>Encroachment &amp; Illegal Activity</td><td>illegal_tree_cutting</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>83</td><td><code>illegal_water_connection</code></td><td>District</td><td>Water &amp; Drainage</td><td>illegal_water_connection</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>84</td><td><code>industrial_pollution</code></td><td>District</td><td>Environment</td><td>industrial_pollution</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>26</strong></td><td>104</td><td><strong>7</strong></td><td>33</td></tr>
+<tr><td>85</td><td><code>injured_animal</code></td><td>District</td><td>Animals</td><td>injured_animal</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>86</td><td><code>kitchen_garbage</code></td><td>College</td><td>Mess &amp; Canteen</td><td>kitchen_garbage</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>87</td><td><code>lake_encroachment</code></td><td>District</td><td>Encroachment &amp; Illegal Activity</td><td>lake_encroachment</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>88</td><td><code>light_off_night</code></td><td>College + District</td><td>Campus, Electricity, Safety</td><td>streetlight_not_working, campus_light_not_working, unlit_area</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>89</td><td><code>missing_drain_cover</code></td><td>District</td><td>Water &amp; Drainage</td><td>missing_drain_cover</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>90</td><td><code>missing_safety_gear</code></td><td>College</td><td>Labs</td><td>missing_safety_gear</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>91</td><td><code>no_ramp</code></td><td>College + District</td><td>Accessibility</td><td>no_ramp, no_ramp_or_lift</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>92</td><td><code>no_soap</code></td><td>College</td><td>Washrooms</td><td>no_soap</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>93</td><td><code>open_manhole</code></td><td>District</td><td>Water &amp; Drainage</td><td>open_manhole</td><td>Partial</td><td>No</td><td>62</td><td>28</td><td>20</td><td><strong>83</strong></td><td>332</td><td><strong>9</strong></td><td>92</td></tr>
+<tr><td>94</td><td><code>open_road_work</code></td><td>District</td><td>Roads &amp; Transport</td><td>open_road_work</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>95</td><td><code>overflowing_bin</code></td><td>District</td><td>Sanitation &amp; Health</td><td>overflowing_bin</td><td>Partial</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>96</td><td><code>overflowing_drain</code></td><td>District</td><td>Water &amp; Drainage</td><td>overflowing_drain</td><td>Partial</td><td>No</td><td>58</td><td>0</td><td>17</td><td><strong>55</strong></td><td>220</td><td><strong>10</strong></td><td>65</td></tr>
+<tr><td>97</td><td><code>overflowing_septic</code></td><td>District</td><td>Sanitation &amp; Health</td><td>overflowing_septic</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>98</td><td><code>overgrown_vegetation</code></td><td>College</td><td>Campus</td><td>overgrown_vegetation</td><td>Auto-download</td><td>No</td><td>66</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>99</td><td><code>overloaded_socket</code></td><td>College</td><td>Hostel</td><td>overloaded_socket</td><td>Auto-download</td><td>No</td><td>53</td><td>0</td><td>0</td><td><strong>29</strong></td><td>116</td><td><strong>7</strong></td><td>36</td></tr>
+<tr><td>100</td><td><code>pest_infestation</code></td><td>College</td><td>Hostel</td><td>pest_infestation</td><td>Partial</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>101</td><td><code>polluted_waterbody</code></td><td>District</td><td>Water &amp; Drainage</td><td>polluted_waterbody</td><td>Auto-download</td><td>No</td><td>60</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>102</td><td><code>pothole</code></td><td>District</td><td>Roads &amp; Transport</td><td>pothole</td><td>Ready</td><td>No</td><td>111</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>103</td><td><code>projector_not_working</code></td><td>College</td><td>Classrooms</td><td>projector_not_working</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>104</td><td><code>road_cave_in</code></td><td>District</td><td>Roads &amp; Transport</td><td>road_cave_in</td><td>Partial</td><td>No</td><td>74</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>105</td><td><code>road_crack</code></td><td>District</td><td>Roads &amp; Transport</td><td>road_crack</td><td>Ready</td><td>No</td><td>97</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>106</td><td><code>sewage_into_waterbody</code></td><td>District</td><td>Water &amp; Drainage</td><td>sewage_into_waterbody</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>20</td><td><strong>52</strong></td><td>208</td><td><strong>8</strong></td><td>60</td></tr>
+<tr><td>107</td><td><code>signal_not_working</code></td><td>District</td><td>Roads &amp; Transport</td><td>signal_not_working</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>108</td><td><code>spoiled_food</code></td><td>College</td><td>Mess &amp; Canteen</td><td>spoiled_food</td><td>Partial</td><td>No</td><td>98</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>109</td><td><code>stagnant_water</code></td><td>District</td><td>Sanitation &amp; Health</td><td>stagnant_water</td><td>Ready</td><td>No</td><td>85</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>110</td><td><code>stray_cattle</code></td><td>District</td><td>Animals</td><td>stray_cattle</td><td>Partial</td><td>No</td><td>68</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+<tr><td>111</td><td><code>stray_dog_pack</code></td><td>District</td><td>Animals</td><td>stray_dog_pack</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>112</td><td><code>streetlight_on_daytime</code></td><td>District</td><td>Electricity</td><td>streetlight_on_daytime</td><td>Auto-download</td><td>Yes</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>113</td><td><code>uncovered_food</code></td><td>College</td><td>Mess &amp; Canteen</td><td>uncovered_food</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>114</td><td><code>unhygienic_kitchen</code></td><td>College</td><td>Mess &amp; Canteen</td><td>unhygienic_kitchen</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>115</td><td><code>unlabelled_chemicals</code></td><td>College</td><td>Labs</td><td>unlabelled_chemicals</td><td>Auto-download</td><td>No</td><td>54</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>116</td><td><code>vandalised_property</code></td><td>District</td><td>Buildings &amp; Public Property</td><td>vandalised_property</td><td>Ready</td><td>No</td><td>112</td><td>22</td><td>12</td><td><strong>84</strong></td><td>336</td><td><strong>10</strong></td><td>94</td></tr>
+<tr><td>117</td><td><code>water_leak</code></td><td>College + District</td><td>Washrooms, Water &amp; Drainage</td><td>pipeline_leak, washroom_leak</td><td>Auto-download</td><td>No</td><td>62</td><td>0</td><td>0</td><td><strong>32</strong></td><td>128</td><td><strong>8</strong></td><td>40</td></tr>
+<tr><td>118</td><td><code>waterlogging</code></td><td>College + District</td><td>Campus, Water &amp; Drainage</td><td>waterlogging, campus_waterlogging</td><td>Ready</td><td>No</td><td>88</td><td>0</td><td>0</td><td><strong>50</strong></td><td>200</td><td><strong>10</strong></td><td>60</td></tr>
+<tr><td>119</td><td><code>wires_touching_trees</code></td><td>District</td><td>Electricity</td><td>wires_touching_trees</td><td>Partial</td><td>No</td><td>61</td><td>0</td><td>0</td><td><strong>38</strong></td><td>152</td><td><strong>10</strong></td><td>48</td></tr>
+</tbody></table>
+<p><strong>Verified Column Sums:</strong> Unique Classes = <strong>119</strong> | Train Orig = <strong>4447</strong> | 4× Train Views = <strong>17788</strong> | Eval Holdout = <strong>1004</strong> | Total Unique Clean = <strong>5451</strong></p>
+<hr>
+<h2>9. Run, Test &amp; Rollback Commands</h2>
+<pre><code># Start Live Demo UI &amp; API (use --port 8080 if Safari restricts 8000)
+cd &quot;/Users/vaibhavdubey/Downloads/NAYAYA SETU&quot;
+.venv/bin/uvicorn app.api:app --host 127.0.0.1 --port 8000
+# Open: http://127.0.0.1:8000/  (Demo UI)  |  http://127.0.0.1:8000/docs  (Swagger)
+
+# Run E2E automated verification
+PYTHONPATH=. .venv/bin/python scripts/06_test_api_e2e.py
+
+# Instant rollback to v1.1 if ever needed
+cp models/classifier_head_v1.1_backup.npz models/classifier_head.npz &amp;&amp; cp models/classifier_meta_v1.1_backup.json models/classifier_meta.json</code></pre>
+<h3>Demo Folders Ready for Judges</h3>
+<ul>
+<li><code>demo_images/</code> — 14 curated unseen holdout photos (District, College, Policy <code>illegal_parking</code>, <code>Mushkil</code> night streetlight, OCR <code>expired_extinguisher</code>, 2 OOD invalid tests).</li>
+<li><code>demo_images/weak_fixed/</code> — 5 unseen photos proving weak-class fixes (<code>open_manhole</code> 86.7%, <code>blocked_drain</code> 97.8%, <code>overflowing_drain</code> 87.0%, <code>broken_public_tap</code> 98.8%, <code>broken_classroom_door</code> 98.1%).</li>
+<li><code>demo_images/stress_tests/</code> — 10 camera-stress &amp; privacy images (mild/heavy blur, dark night, JPEG q=22, 1–4 live faces blurred, 3 safe night-blurred Shield Mode corridor proxies).</li>
+</ul>
+<hr>
+<h2>10. Honest Limitations &amp; Future Roadmap (Stage 2–4)</h2>
+<h3>Honest Caveats</h3>
+<ul>
+<li>Metrics (<code>83.2%</code> Top-1, <code>93.9%</code> Top-3) are measured on <strong>SigLIP-cleaned held-out web images</strong> (zero leakage/duplicates). Real messy citizen phone photos typically see a <strong>5–10% drop</strong> before retraining on real field uploads.</li>
+<li>Keyword text-boost currently matches <strong>English</strong> keywords; Hindi/Marathi drafts are normalized via Nyaya Setu&#x27;s upstream Groq <code>gpt-oss-120b</code> intake agent.</li>
+<li><code>vandalised_property</code> (30.0%) and <code>broken_speed_breaker</code> (37.5%) remain visually diverse/subtle; real field images + text context will unlock the next jump.</li>
+<li>20 <code>Mushkil</code> classes intentionally require EXIF/OCR/text/officer confirmation and never auto-close without review.</li>
+</ul>
+<h3>Post-Hackathon Growth Path (Toward 88–94% Real-World)</h3>
+<p>1. <strong>Stage 2 — Human-in-the-Loop Real Data:</strong> Capture officer-confirmed <code>HUMAN_REVIEW</code> blurred phone photos (200–500/class) to replace web images.</p>
+<p>2. <strong>Stage 3 — Real Backbone LoRA Fine-Tuning (Cloud/Colab GPU):</strong> LoRA fine-tune <code>SigLIP-base</code> (or upgrade to <code>SigLIP-so400m</code> / <code>DINOv2</code>) with Focal Loss &amp; Hard-Negative Mining.</p>
+<p>3. <strong>Stage 4 — Live OCR + Multi-Label + GPS/Zone Fusion:</strong> Wire <code>RapidOCR</code> for <code>expired_extinguisher</code> / chemical labels, support 2+ issues per photo, and fuse GPS zone (<code>school</code> vs <code>panchayat</code> building). For fully offline mobile APKs, swap/export to <code>ONNX INT8</code> / <code>CoreML</code> / <code>MobileCLIP-S2</code>.</p>
+</body></html>

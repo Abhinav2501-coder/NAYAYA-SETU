@@ -1,0 +1,665 @@
+{
+  "meta": {
+    "version": "1.1-cv-calibrated-ood",
+    "backbone": "google/siglip-base-patch16-224",
+    "class_names": [
+      "abandoned_vehicle",
+      "biomedical_waste",
+      "blocked_bus_bay",
+      "blocked_drain",
+      "blocked_exit",
+      "blocked_wheelchair_path",
+      "broken_canal",
+      "broken_cctv",
+      "broken_classroom_door",
+      "broken_computer",
+      "broken_crash_barrier",
+      "broken_fan_light",
+      "broken_fume_hood",
+      "broken_furniture",
+      "broken_gate_wall",
+      "broken_geyser",
+      "broken_lift",
+      "broken_pathway",
+      "broken_public_tap",
+      "broken_railing",
+      "broken_solar_light",
+      "broken_speed_breaker",
+      "broken_sports_equipment",
+      "broken_stall_door",
+      "broken_tactile_paving",
+      "broken_tap_flush",
+      "broken_window",
+      "burnt_meter_box",
+      "ceiling_leak",
+      "choked_nullah",
+      "collapsed_wall",
+      "construction_debris",
+      "construction_dust",
+      "contaminated_food",
+      "crop_stubble_fire",
+      "damaged_board",
+      "damaged_books",
+      "damaged_bridge",
+      "damaged_bus_stop",
+      "damaged_college_bus",
+      "damaged_court",
+      "damaged_crematorium",
+      "damaged_divider",
+      "damaged_footpath",
+      "damaged_gym_equipment",
+      "damaged_lab_equipment",
+      "damaged_panchayat_building",
+      "damaged_park_equipment",
+      "damaged_parking",
+      "damaged_ration_shop",
+      "damaged_school_building",
+      "damaged_signboard",
+      "damaged_transformer",
+      "damaged_village_road",
+      "damaged_water_tank",
+      "damp_wall_mould",
+      "dangerous_building",
+      "dangerous_tree",
+      "dead_animal",
+      "dirty_corridor",
+      "dirty_tap_water",
+      "dirty_toilet",
+      "dirty_utensils",
+      "dirty_water_container",
+      "dirty_water_cooler",
+      "dry_tap",
+      "e_waste",
+      "expired_extinguisher",
+      "exposed_wiring",
+      "faded_road_marking",
+      "fallen_pole",
+      "fallen_tree",
+      "footpath_encroachment",
+      "garbage_burning",
+      "garbage_pile",
+      "illegal_construction",
+      "illegal_hoarding",
+      "illegal_parking",
+      "illegal_posters",
+      "illegal_power_hook",
+      "illegal_sand_mining",
+      "illegal_tree_cutting",
+      "illegal_water_connection",
+      "industrial_pollution",
+      "injured_animal",
+      "kitchen_garbage",
+      "lake_encroachment",
+      "light_off_night",
+      "missing_drain_cover",
+      "missing_safety_gear",
+      "no_ramp",
+      "no_soap",
+      "open_manhole",
+      "open_road_work",
+      "overflowing_bin",
+      "overflowing_drain",
+      "overflowing_septic",
+      "overgrown_vegetation",
+      "overloaded_socket",
+      "pest_infestation",
+      "polluted_waterbody",
+      "pothole",
+      "projector_not_working",
+      "road_cave_in",
+      "road_crack",
+      "sewage_into_waterbody",
+      "signal_not_working",
+      "spoiled_food",
+      "stagnant_water",
+      "stray_cattle",
+      "stray_dog_pack",
+      "streetlight_on_daytime",
+      "uncovered_food",
+      "unhygienic_kitchen",
+      "unlabelled_chemicals",
+      "vandalised_property",
+      "water_leak",
+      "waterlogging",
+      "wires_touching_trees"
+    ],
+    "group_keys": [
+      "college::Accessibility",
+      "college::Campus",
+      "college::Classrooms",
+      "college::Hostel",
+      "college::Labs",
+      "college::Library",
+      "college::Mess & Canteen",
+      "college::Safety",
+      "college::Sports",
+      "college::Transport",
+      "college::Washrooms",
+      "district::Accessibility",
+      "district::Animals",
+      "district::Buildings & Public Property",
+      "district::Electricity",
+      "district::Encroachment & Illegal Activity",
+      "district::Environment",
+      "district::Roads & Transport",
+      "district::Rural",
+      "district::Sanitation & Health",
+      "district::Water & Drainage"
+    ],
+    "zs_scale": 20.0,
+    "lp_scale_ratio": 0.43084,
+    "zs_alpha": 0.25,
+    "group_beta": 0.0,
+    "temperature": 0.325,
+    "best_C": 14.0,
+    "auto_accept_gate": 0.7,
+    "ood_min_margin": 0.0146,
+    "ood_min_pos_sim": 0.0232,
+    "ood_eval_false_reject_rate": 0.005,
+    "cv_macro_f1_orig_only": 0.8113,
+    "n_train_views": 17188,
+    "n_train_orig": 4297,
+    "n_eval_holdout": 1004
+  },
+  "benchmarks": {
+    "B_zero_shot_global_119": {
+      "top1_acc": 0.6544,
+      "top3_acc": 0.8257,
+      "macro_f1": 0.6378,
+      "weighted_f1": 0.6368,
+      "macro_precision": 0.676,
+      "macro_recall": 0.6554,
+      "auto_accept_precision_at_0.7": 0.0,
+      "auto_accept_coverage_at_0.7": 0.0,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.685,
+          "top3_acc": 0.8031,
+          "macro_f1": 0.7623,
+          "macro_recall": 0.6824
+        },
+        "Partial": {
+          "count": 258,
+          "top1_acc": 0.6008,
+          "top3_acc": 0.7674,
+          "macro_f1": 0.657,
+          "macro_recall": 0.6003
+        },
+        "Auto-download": {
+          "count": 619,
+          "top1_acc": 0.6704,
+          "top3_acc": 0.8546,
+          "macro_f1": 0.6794,
+          "macro_recall": 0.6698
+        }
+      }
+    },
+    "B_zero_shot_domain_filtered": {
+      "top1_acc": 0.7082,
+      "top3_acc": 0.8685,
+      "macro_f1": 0.69,
+      "weighted_f1": 0.6876,
+      "macro_precision": 0.7248,
+      "macro_recall": 0.71,
+      "auto_accept_precision_at_0.7": 0.0,
+      "auto_accept_coverage_at_0.7": 0.0,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.7559,
+          "top3_acc": 0.8583,
+          "macro_f1": 0.809,
+          "macro_recall": 0.7516
+        },
+        "Partial": {
+          "count": 258,
+          "top1_acc": 0.6357,
+          "top3_acc": 0.8023,
+          "macro_f1": 0.6948,
+          "macro_recall": 0.6392
+        },
+        "Auto-download": {
+          "count": 619,
+          "top1_acc": 0.7286,
+          "top3_acc": 0.8982,
+          "macro_f1": 0.7338,
+          "macro_recall": 0.7273
+        }
+      }
+    },
+    "C1_prototype_zs_fusion_domain": {
+      "top1_acc": 0.762,
+      "top3_acc": 0.8984,
+      "macro_f1": 0.7562,
+      "weighted_f1": 0.7527,
+      "macro_precision": 0.7864,
+      "macro_recall": 0.7633,
+      "auto_accept_precision_at_0.7": 1.0,
+      "auto_accept_coverage_at_0.7": 0.003,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.7559,
+          "top3_acc": 0.8819,
+          "macro_f1": 0.8117,
+          "macro_recall": 0.7484
+        },
+        "Partial": {
+          "count": 258,
+          "top1_acc": 0.7171,
+          "top3_acc": 0.8643,
+          "macro_f1": 0.7694,
+          "macro_recall": 0.7151
+        },
+        "Auto-download": {
+          "count": 619,
+          "top1_acc": 0.7819,
+          "top3_acc": 0.916,
+          "macro_f1": 0.8085,
+          "macro_recall": 0.7822
+        }
+      }
+    },
+    "C2_linear_probe_noaug_zs_cal_dom": {
+      "top1_acc": 0.8157,
+      "top3_acc": 0.9382,
+      "macro_f1": 0.8168,
+      "weighted_f1": 0.8135,
+      "macro_precision": 0.8407,
+      "macro_recall": 0.817,
+      "auto_accept_precision_at_0.7": 0.93,
+      "auto_accept_coverage_at_0.7": 0.74,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.8189,
+          "top3_acc": 0.9449,
+          "macro_f1": 0.8545,
+          "macro_recall": 0.8165
+        },
+        "Partial": {
+          "count": 258,
+          "top1_acc": 0.7636,
+          "top3_acc": 0.9186,
+          "macro_f1": 0.8135,
+          "macro_recall": 0.7608
+        },
+        "Auto-download": {
+          "count": 619,
+          "top1_acc": 0.8368,
+          "top3_acc": 0.9451,
+          "macro_f1": 0.8604,
+          "macro_recall": 0.8363
+        }
+      }
+    },
+    "C2_linear_probe_4xaug_zs_cal_dom": {
+      "top1_acc": 0.8247,
+      "top3_acc": 0.9382,
+      "macro_f1": 0.8248,
+      "weighted_f1": 0.8226,
+      "macro_precision": 0.8488,
+      "macro_recall": 0.8251,
+      "auto_accept_precision_at_0.7": 0.9371,
+      "auto_accept_coverage_at_0.7": 0.7122,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.8583,
+          "top3_acc": 0.9449,
+          "macro_f1": 0.8919,
+          "macro_recall": 0.8582
+        },
+        "Partial": {
+          "count": 258,
+          "top1_acc": 0.7752,
+          "top3_acc": 0.9147,
+          "macro_f1": 0.8203,
+          "macro_recall": 0.7715
+        },
+        "Auto-download": {
+          "count": 619,
+          "top1_acc": 0.8384,
+          "top3_acc": 0.9467,
+          "macro_f1": 0.8587,
+          "macro_recall": 0.8379
+        }
+      }
+    },
+    "D_hierarchical_cv_calibrated_dom": {
+      "top1_acc": 0.8247,
+      "top3_acc": 0.9382,
+      "macro_f1": 0.8248,
+      "weighted_f1": 0.8226,
+      "macro_precision": 0.8488,
+      "macro_recall": 0.8251,
+      "auto_accept_precision_at_0.7": 0.9371,
+      "auto_accept_coverage_at_0.7": 0.7122,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.8583,
+          "top3_acc": 0.9449,
+          "macro_f1": 0.8919,
+          "macro_recall": 0.8582
+        },
+        "Partial": {
+          "count": 258,
+          "top1_acc": 0.7752,
+          "top3_acc": 0.9147,
+          "macro_f1": 0.8203,
+          "macro_recall": 0.7715
+        },
+        "Auto-download": {
+          "count": 619,
+          "top1_acc": 0.8384,
+          "top3_acc": 0.9467,
+          "macro_f1": 0.8587,
+          "macro_recall": 0.8379
+        }
+      }
+    },
+    "D_hierarchical_cv_cal_global_119": {
+      "top1_acc": 0.7719,
+      "top3_acc": 0.9133,
+      "macro_f1": 0.7725,
+      "weighted_f1": 0.7696,
+      "macro_precision": 0.7936,
+      "macro_recall": 0.7733,
+      "auto_accept_precision_at_0.7": 0.9192,
+      "auto_accept_coverage_at_0.7": 0.6534,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.7795,
+          "top3_acc": 0.9213,
+          "macro_f1": 0.8444,
+          "macro_recall": 0.7813
+        },
+        "Partial": {
+          "count": 258,
+          "top1_acc": 0.7209,
+          "top3_acc": 0.8953,
+          "macro_f1": 0.766,
+          "macro_recall": 0.7163
+        },
+        "Auto-download": {
+          "count": 619,
+          "top1_acc": 0.7916,
+          "top3_acc": 0.9192,
+          "macro_f1": 0.8181,
+          "macro_recall": 0.7915
+        }
+      }
+    }
+  },
+  "domain_breakdown": {
+    "district": {
+      "top1_acc": 0.8012,
+      "top3_acc": 0.9266,
+      "macro_f1": 0.803,
+      "weighted_f1": 0.8002,
+      "macro_precision": 0.8301,
+      "macro_recall": 0.8012,
+      "auto_accept_precision_at_0.7": 0.9294,
+      "auto_accept_coverage_at_0.7": 0.6713,
+      "by_tier": {
+        "Ready": {
+          "count": 127,
+          "top1_acc": 0.8583,
+          "top3_acc": 0.9449,
+          "macro_f1": 0.8919,
+          "macro_recall": 0.8582
+        },
+        "Partial": {
+          "count": 175,
+          "top1_acc": 0.7429,
+          "top3_acc": 0.9086,
+          "macro_f1": 0.7883,
+          "macro_recall": 0.742
+        },
+        "Auto-download": {
+          "count": 352,
+          "top1_acc": 0.8097,
+          "top3_acc": 0.929,
+          "macro_f1": 0.846,
+          "macro_recall": 0.8083
+        }
+      }
+    },
+    "college": {
+      "top1_acc": 0.8791,
+      "top3_acc": 0.9651,
+      "macro_f1": 0.8751,
+      "weighted_f1": 0.8781,
+      "macro_precision": 0.8911,
+      "macro_recall": 0.8759,
+      "auto_accept_precision_at_0.7": 0.9538,
+      "auto_accept_coverage_at_0.7": 0.8047,
+      "by_tier": {
+        "Ready": {
+          "count": 40,
+          "top1_acc": 1.0,
+          "top3_acc": 1.0,
+          "macro_f1": 1.0,
+          "macro_recall": 1.0
+        },
+        "Partial": {
+          "count": 83,
+          "top1_acc": 0.8434,
+          "top3_acc": 0.9277,
+          "macro_f1": 0.8843,
+          "macro_recall": 0.8306
+        },
+        "Auto-download": {
+          "count": 307,
+          "top1_acc": 0.873,
+          "top3_acc": 0.9707,
+          "macro_f1": 0.8775,
+          "macro_recall": 0.8736
+        }
+      }
+    }
+  },
+  "mushkil_breakdown": {
+    "photo_clear_Haan": {
+      "count": 866,
+      "top1_acc": 0.8176,
+      "top3_acc": 0.9365,
+      "macro_f1": 0.8275
+    },
+    "photo_hard_Mushkil": {
+      "count": 138,
+      "top1_acc": 0.8696,
+      "top3_acc": 0.9493,
+      "macro_f1": 0.896
+    }
+  },
+  "top_12_confusions": [
+    {
+      "true": "overflowing_drain",
+      "pred": "blocked_drain",
+      "count": 4
+    },
+    {
+      "true": "construction_debris",
+      "pred": "collapsed_wall",
+      "count": 3
+    },
+    {
+      "true": "broken_gate_wall",
+      "pred": "broken_railing",
+      "count": 2
+    },
+    {
+      "true": "broken_public_tap",
+      "pred": "illegal_water_connection",
+      "count": 2
+    },
+    {
+      "true": "broken_railing",
+      "pred": "broken_pathway",
+      "count": 2
+    },
+    {
+      "true": "broken_speed_breaker",
+      "pred": "illegal_parking",
+      "count": 2
+    },
+    {
+      "true": "broken_stall_door",
+      "pred": "dirty_toilet",
+      "count": 2
+    },
+    {
+      "true": "broken_tap_flush",
+      "pred": "dry_tap",
+      "count": 2
+    },
+    {
+      "true": "collapsed_wall",
+      "pred": "construction_debris",
+      "count": 2
+    },
+    {
+      "true": "damaged_crematorium",
+      "pred": "collapsed_wall",
+      "count": 2
+    },
+    {
+      "true": "damaged_lab_equipment",
+      "pred": "water_leak",
+      "count": 2
+    },
+    {
+      "true": "damaged_school_building",
+      "pred": "damaged_panchayat_building",
+      "count": 2
+    }
+  ],
+  "worst_10_classes": [
+    {
+      "model_class": "open_manhole",
+      "tier": "Partial",
+      "n_eval": 9,
+      "recall": 0.222
+    },
+    {
+      "model_class": "vandalised_property",
+      "tier": "Ready",
+      "n_eval": 10,
+      "recall": 0.3
+    },
+    {
+      "model_class": "broken_speed_breaker",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 0.375
+    },
+    {
+      "model_class": "overflowing_drain",
+      "tier": "Partial",
+      "n_eval": 10,
+      "recall": 0.4
+    },
+    {
+      "model_class": "broken_classroom_door",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 0.5
+    },
+    {
+      "model_class": "broken_public_tap",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 0.5
+    },
+    {
+      "model_class": "dangerous_tree",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 0.5
+    },
+    {
+      "model_class": "illegal_construction",
+      "tier": "Auto-download",
+      "n_eval": 6,
+      "recall": 0.5
+    },
+    {
+      "model_class": "sewage_into_waterbody",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 0.5
+    },
+    {
+      "model_class": "blocked_drain",
+      "tier": "Partial",
+      "n_eval": 10,
+      "recall": 0.6
+    }
+  ],
+  "best_10_classes": [
+    {
+      "model_class": "waterlogging",
+      "tier": "Ready",
+      "n_eval": 10,
+      "recall": 1.0
+    },
+    {
+      "model_class": "stray_dog_pack",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 1.0
+    },
+    {
+      "model_class": "stray_cattle",
+      "tier": "Partial",
+      "n_eval": 10,
+      "recall": 1.0
+    },
+    {
+      "model_class": "road_crack",
+      "tier": "Ready",
+      "n_eval": 10,
+      "recall": 1.0
+    },
+    {
+      "model_class": "road_cave_in",
+      "tier": "Partial",
+      "n_eval": 10,
+      "recall": 1.0
+    },
+    {
+      "model_class": "projector_not_working",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 1.0
+    },
+    {
+      "model_class": "pothole",
+      "tier": "Ready",
+      "n_eval": 10,
+      "recall": 1.0
+    },
+    {
+      "model_class": "overgrown_vegetation",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 1.0
+    },
+    {
+      "model_class": "no_soap",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 1.0
+    },
+    {
+      "model_class": "missing_safety_gear",
+      "tier": "Auto-download",
+      "n_eval": 8,
+      "recall": 1.0
+    }
+  ]
+}

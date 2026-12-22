@@ -1,0 +1,47 @@
+{
+  "open_manhole": {
+    "candidates": 33,
+    "added_orig": 20,
+    "total_train_orig": 83
+  },
+  "vandalised_property": {
+    "candidates": 40,
+    "added_orig": 12,
+    "total_train_orig": 84
+  },
+  "broken_speed_breaker": {
+    "candidates": 60,
+    "added_orig": 18,
+    "total_train_orig": 78
+  },
+  "overflowing_drain": {
+    "candidates": 33,
+    "added_orig": 17,
+    "total_train_orig": 55
+  },
+  "blocked_drain": {
+    "candidates": 38,
+    "added_orig": 20,
+    "total_train_orig": 83
+  },
+  "broken_classroom_door": {
+    "candidates": 43,
+    "added_orig": 15,
+    "total_train_orig": 47
+  },
+  "broken_public_tap": {
+    "candidates": 48,
+    "added_orig": 12,
+    "total_train_orig": 72
+  },
+  "dangerous_tree": {
+    "candidates": 49,
+    "added_orig": 16,
+    "total_train_orig": 48
+  },
+  "sewage_into_waterbody": {
+    "candidates": 45,
+    "added_orig": 20,
+    "total_train_orig": 52
+  }
+}

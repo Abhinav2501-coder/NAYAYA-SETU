@@ -1,0 +1,5079 @@
+summary:
+  total_domain_labels: 135
+  district_labels: 77
+  college_labels: 58
+  unique_model_classes: 119
+  mushkil_domain_labels: 20
+  tier_counts_unique_classes:
+    Ready: 13
+    Partial: 27
+    Auto-download: 79
+labels:
+- label: pothole
+  domain: district
+  group: Roads & Transport
+  description: Pothole on road
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: pothole India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: pothole
+- label: road_crack
+  domain: district
+  group: Roads & Transport
+  description: Cracks on road surface
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: road crack India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: road_crack
+- label: road_cave_in
+  domain: district
+  group: Roads & Transport
+  description: Road cave-in / sinkhole
+  data_status: Partial
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: road cave in India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: road_cave_in
+- label: broken_speed_breaker
+  domain: district
+  group: Roads & Transport
+  description: Broken or missing speed breaker
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken speed breaker India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_speed_breaker
+- label: damaged_footpath
+  domain: district
+  group: Roads & Transport
+  description: Broken footpath / damaged paving
+  data_status: Partial
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: damaged footpath India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_footpath
+- label: damaged_divider
+  domain: district
+  group: Roads & Transport
+  description: Damaged or missing road divider
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged divider India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_divider
+- label: broken_crash_barrier
+  domain: district
+  group: Roads & Transport
+  description: Broken crash barrier on highway/bridge
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken crash barrier India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_crash_barrier
+- label: damaged_bridge
+  domain: district
+  group: Roads & Transport
+  description: Cracked bridge / damaged culvert
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged bridge India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_bridge
+- label: faded_road_marking
+  domain: district
+  group: Roads & Transport
+  description: Faded zebra crossing or lane markings
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: faded road marking India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: faded_road_marking
+- label: damaged_signboard
+  domain: district
+  group: Roads & Transport
+  description: Fallen, bent or missing road sign
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: damaged signboard India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_signboard
+- label: signal_not_working
+  domain: district
+  group: Roads & Transport
+  description: Traffic signal off or damaged
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: signal not working India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Ek photo me band signal pakka nahi hota
+  model_class: signal_not_working
+- label: damaged_bus_stop
+  domain: district
+  group: Roads & Transport
+  description: Broken or blocked bus stop
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged bus stop India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_bus_stop
+- label: illegal_parking
+  domain: district
+  group: Roads & Transport
+  description: Vehicles parked on footpath
+  data_status: Ready
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: illegal parking India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: '"Illegal" jagah par depend karta hai'
+  model_class: illegal_parking
+- label: abandoned_vehicle
+  domain: district
+  group: Roads & Transport
+  description: Abandoned or burnt vehicle on road
+  data_status: Partial
+  dataset: India Driving Dataset
+  link: https://arxiv.org/abs/1811.10200
+  keywords: abandoned vehicle India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: abandoned_vehicle
+- label: open_road_work
+  domain: district
+  group: Roads & Transport
+  description: Dug-up road / open trench left unfinished
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: open road work India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: open_road_work
+- label: construction_debris
+  domain: district
+  group: Roads & Transport
+  description: Sand, bricks, debris dumped on road
+  data_status: Partial
+  dataset: TACO litter
+  link: https://arxiv.org/abs/2003.06975
+  keywords: construction debris India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: construction_debris
+- label: blocked_drain
+  domain: district
+  group: Water & Drainage
+  description: Blocked or choked drain
+  data_status: Partial
+  dataset: Drain (Roboflow search)
+  link: https://universe.roboflow.com/search?q=class%3Adrain
+  keywords: blocked drain India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: blocked_drain
+- label: overflowing_drain
+  domain: district
+  group: Water & Drainage
+  description: Overflowing drain / sewage on road
+  data_status: Partial
+  dataset: Drain (Roboflow search)
+  link: https://universe.roboflow.com/search?q=class%3Adrain
+  keywords: overflowing drain India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: overflowing_drain
+- label: open_manhole
+  domain: district
+  group: Water & Drainage
+  description: Open or broken manhole cover
+  data_status: Partial
+  dataset: Manhole cover (Roboflow)
+  link: https://universe.roboflow.com/manhole-cover/manhole-cover-p60yt
+  keywords: open manhole India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: open_manhole
+- label: missing_drain_cover
+  domain: district
+  group: Water & Drainage
+  description: Broken or missing drain grating
+  data_status: Partial
+  dataset: Manhole cover (Roboflow)
+  link: https://universe.roboflow.com/manhole-cover/manhole-cover-p60yt
+  keywords: missing drain cover India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: missing_drain_cover
+- label: waterlogging
+  domain: district
+  group: Water & Drainage
+  description: Waterlogged road or underpass
+  data_status: Ready
+  dataset: Water logging (Roboflow)
+  link: https://universe.roboflow.com/water-logging/water-logging
+  keywords: waterlogging India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: waterlogging
+- label: choked_nullah
+  domain: district
+  group: Water & Drainage
+  description: Nullah/canal full of plastic and silt
+  data_status: Partial
+  dataset: TACO litter
+  link: https://arxiv.org/abs/2003.06975
+  keywords: choked nullah India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: choked_nullah
+- label: polluted_waterbody
+  domain: district
+  group: Water & Drainage
+  description: Algae-covered or polluted lake/pond
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: polluted waterbody India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: polluted_waterbody
+- label: sewage_into_waterbody
+  domain: district
+  group: Water & Drainage
+  description: Sewage flowing into river/lake
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: sewage into waterbody India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: sewage_into_waterbody
+- label: pipeline_leak
+  domain: district
+  group: Water & Drainage
+  description: Burst or leaking water pipeline
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: pipeline leak India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: water_leak
+- label: broken_public_tap
+  domain: district
+  group: Water & Drainage
+  description: Broken public tap or hand pump
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken public tap India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_public_tap
+- label: damaged_water_tank
+  domain: district
+  group: Water & Drainage
+  description: Cracked, leaking or open water tank
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged water tank India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_water_tank
+- label: illegal_water_connection
+  domain: district
+  group: Water & Drainage
+  description: Tampered pipe / illegal tapping
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: illegal water connection India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: '"Illegal" officer tay karega'
+  model_class: illegal_water_connection
+- label: dry_tap
+  domain: district
+  group: Water & Drainage
+  description: Dry public tap with empty pots
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dry tap India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Khali tap photo se pakka nahi hota
+  model_class: dry_tap
+- label: dirty_tap_water
+  domain: district
+  group: Water & Drainage
+  description: Discoloured or contaminated tap water
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dirty tap water India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Lighting se galti ho sakti hai
+  model_class: dirty_tap_water
+- label: garbage_pile
+  domain: district
+  group: Sanitation & Health
+  description: Garbage pile / open dumping
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: garbage pile India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: garbage_pile
+- label: overflowing_bin
+  domain: district
+  group: Sanitation & Health
+  description: Overflowing garbage bin
+  data_status: Partial
+  dataset: Overflowing bins (Roboflow search)
+  link: https://universe.roboflow.com/search?q=class%3Aoverflowing+waste+bins
+  keywords: overflowing bin India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: overflowing_bin
+- label: garbage_burning
+  domain: district
+  group: Sanitation & Health
+  description: Burning garbage or plastic
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: garbage burning India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: garbage_burning
+- label: dirty_public_toilet
+  domain: district
+  group: Sanitation & Health
+  description: Dirty or broken public toilet
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dirty public toilet India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dirty_toilet
+- label: overflowing_septic
+  domain: district
+  group: Sanitation & Health
+  description: Overflowing septic tank
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: overflowing septic India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: overflowing_septic
+- label: dead_animal
+  domain: district
+  group: Sanitation & Health
+  description: Dead animal on road
+  data_status: Ready
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: dead animal India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dead_animal
+- label: biomedical_waste
+  domain: district
+  group: Sanitation & Health
+  description: Syringes, gloves, medical waste dumped
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: biomedical waste India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: biomedical_waste
+- label: e_waste
+  domain: district
+  group: Sanitation & Health
+  description: Electronic waste dumped in open
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: e waste India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: e_waste
+- label: stagnant_water
+  domain: district
+  group: Sanitation & Health
+  description: Stagnant water / mosquito breeding spot
+  data_status: Ready
+  dataset: Stagnant water and wet surface
+  link: https://data.mendeley.com/datasets/y6zyrnxbfm/4
+  keywords: stagnant water India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: stagnant_water
+- label: streetlight_not_working
+  domain: district
+  group: Electricity
+  description: Streetlight off at night
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: streetlight not working India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Photo ka time bhi chahiye
+  model_class: light_off_night
+- label: streetlight_on_daytime
+  domain: district
+  group: Electricity
+  description: Streetlight on during the day
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: streetlight on daytime India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Photo ka time bhi chahiye
+  model_class: streetlight_on_daytime
+- label: fallen_pole
+  domain: district
+  group: Electricity
+  description: Fallen or leaning electric pole
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: fallen pole India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: fallen_pole
+- label: exposed_wires
+  domain: district
+  group: Electricity
+  description: Hanging, exposed or broken wires
+  data_status: Ready
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: exposed wires India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: exposed_wiring
+- label: wires_touching_trees
+  domain: district
+  group: Electricity
+  description: Electric wires touching trees
+  data_status: Partial
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: wires touching trees India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: wires_touching_trees
+- label: damaged_transformer
+  domain: district
+  group: Electricity
+  description: Damaged transformer / open enclosure
+  data_status: Ready
+  dataset: Electric Pole Damages (Roboflow)
+  link: https://universe.roboflow.com/infosys-uyzkr/electric-pole-damages
+  keywords: damaged transformer India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_transformer
+- label: burnt_meter_box
+  domain: district
+  group: Electricity
+  description: Sparking or burnt meter / junction box
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: burnt meter box India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: burnt_meter_box
+- label: illegal_power_hook
+  domain: district
+  group: Electricity
+  description: Illegal hooking on electric pole
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: illegal power hook India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: '"Illegal" officer tay karega'
+  model_class: illegal_power_hook
+- label: dangerous_building
+  domain: district
+  group: Buildings & Public Property
+  description: Cracked, leaning or dilapidated building
+  data_status: Partial
+  dataset: BD3 building defects
+  link: https://github.com/Praveenkottari/BD3-Dataset
+  keywords: dangerous building India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dangerous_building
+- label: collapsed_wall
+  domain: district
+  group: Buildings & Public Property
+  description: Collapsed compound wall
+  data_status: Partial
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: collapsed wall India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: collapsed_wall
+- label: damaged_school_building
+  domain: district
+  group: Buildings & Public Property
+  description: Damaged school / anganwadi building
+  data_status: Partial
+  dataset: BD3 building defects
+  link: https://github.com/Praveenkottari/BD3-Dataset
+  keywords: damaged school building India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_school_building
+- label: damaged_park_equipment
+  domain: district
+  group: Buildings & Public Property
+  description: Broken benches, swings, gym equipment
+  data_status: Partial
+  dataset: Furniture defect (Roboflow)
+  link: https://universe.roboflow.com/furniture-detection/furniture-defect-detection-pqsm0
+  keywords: damaged park equipment India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_park_equipment
+- label: vandalised_property
+  domain: district
+  group: Buildings & Public Property
+  description: Vandalised statue or public property
+  data_status: Ready
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: vandalised property India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: vandalised_property
+- label: illegal_posters
+  domain: district
+  group: Buildings & Public Property
+  description: Posters / graffiti on public walls
+  data_status: Partial
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: illegal posters India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: illegal_posters
+- label: damaged_crematorium
+  domain: district
+  group: Buildings & Public Property
+  description: Damaged cemetery or crematorium
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged crematorium India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_crematorium
+- label: footpath_encroachment
+  domain: district
+  group: Encroachment & Illegal Activity
+  description: Hawkers / shops blocking footpath
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: footpath encroachment India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: footpath_encroachment
+- label: illegal_hoarding
+  domain: district
+  group: Encroachment & Illegal Activity
+  description: Illegal hoardings and banners
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: illegal hoarding India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: '"Illegal" officer tay karega'
+  model_class: illegal_hoarding
+- label: illegal_construction
+  domain: district
+  group: Encroachment & Illegal Activity
+  description: Unauthorised construction on public land
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: illegal construction India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: '"Illegal" officer tay karega'
+  model_class: illegal_construction
+- label: lake_encroachment
+  domain: district
+  group: Encroachment & Illegal Activity
+  description: Encroachment on lake / nullah
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: lake encroachment India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: lake_encroachment
+- label: illegal_sand_mining
+  domain: district
+  group: Encroachment & Illegal Activity
+  description: Sand mining pits / trucks at riverbank
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: illegal sand mining India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Permission photo me nahi dikhti
+  model_class: illegal_sand_mining
+- label: illegal_tree_cutting
+  domain: district
+  group: Encroachment & Illegal Activity
+  description: Fresh stumps from tree cutting
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: illegal tree cutting India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Permission photo me nahi dikhti
+  model_class: illegal_tree_cutting
+- label: fallen_tree
+  domain: district
+  group: Environment
+  description: Fallen tree or branch
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: fallen tree India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: fallen_tree
+- label: dangerous_tree
+  domain: district
+  group: Environment
+  description: Dry, dead or leaning tree likely to fall
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dangerous tree India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dangerous_tree
+- label: crop_stubble_fire
+  domain: district
+  group: Environment
+  description: Crop-stubble or field fire
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: crop stubble fire India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: crop_stubble_fire
+- label: industrial_pollution
+  domain: district
+  group: Environment
+  description: Factory smoke or effluent discharge
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: industrial pollution India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: industrial_pollution
+- label: construction_dust
+  domain: district
+  group: Environment
+  description: Construction site without dust cover
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: construction dust India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: construction_dust
+- label: open_plot_dumping
+  domain: district
+  group: Environment
+  description: Waste dumped on empty plot
+  data_status: Partial
+  dataset: TACO litter
+  link: https://arxiv.org/abs/2003.06975
+  keywords: open plot dumping India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: garbage_pile
+- label: stray_cattle
+  domain: district
+  group: Animals
+  description: Stray cattle on road
+  data_status: Partial
+  dataset: India Driving Dataset
+  link: https://arxiv.org/abs/1811.10200
+  keywords: stray cattle India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: stray_cattle
+- label: injured_animal
+  domain: district
+  group: Animals
+  description: Injured stray animal
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: injured animal India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: injured_animal
+- label: stray_dog_pack
+  domain: district
+  group: Animals
+  description: Dog pack near school / bus stop
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: stray dog pack India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: stray_dog_pack
+- label: damaged_village_road
+  domain: district
+  group: Rural
+  description: Damaged village / kuccha road
+  data_status: Partial
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: damaged village road India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_village_road
+- label: broken_canal
+  domain: district
+  group: Rural
+  description: Broken irrigation canal
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken canal India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_canal
+- label: damaged_panchayat_building
+  domain: district
+  group: Rural
+  description: Damaged gram panchayat building
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged panchayat building India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_panchayat_building
+- label: broken_solar_light
+  domain: district
+  group: Rural
+  description: Broken solar streetlight
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken solar light India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_solar_light
+- label: damaged_ration_shop
+  domain: district
+  group: Rural
+  description: Damaged ration shop premises
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged ration shop India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_ration_shop
+- label: no_ramp
+  domain: district
+  group: Accessibility
+  description: No ramp at public building
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: no ramp India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: no_ramp
+- label: broken_tactile_paving
+  domain: district
+  group: Accessibility
+  description: Broken tactile paving
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken tactile paving India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_tactile_paving
+- label: blocked_wheelchair_path
+  domain: district
+  group: Accessibility
+  description: Footpath blocked for wheelchairs
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: blocked wheelchair path India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: blocked_wheelchair_path
+- label: broken_hostel_furniture
+  domain: college
+  group: Hostel
+  description: Broken bed, cupboard, door or lock
+  data_status: Partial
+  dataset: Furniture defect (Roboflow)
+  link: https://universe.roboflow.com/furniture-detection/furniture-defect-detection-pqsm0
+  keywords: broken hostel furniture India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_furniture
+- label: broken_window
+  domain: college
+  group: Hostel
+  description: Broken window pane or mosquito net
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken window India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_window
+- label: damp_wall_mould
+  domain: college
+  group: Hostel
+  description: Damp walls, mould, peeling paint
+  data_status: Partial
+  dataset: BD3 building defects
+  link: https://github.com/Praveenkottari/BD3-Dataset
+  keywords: damp wall mould India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damp_wall_mould
+- label: ceiling_leak
+  domain: college
+  group: Hostel
+  description: Leaking ceiling or roof
+  data_status: Partial
+  dataset: BD3 building defects
+  link: https://github.com/Praveenkottari/BD3-Dataset
+  keywords: ceiling leak India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: ceiling_leak
+- label: broken_fan_light
+  domain: college
+  group: Hostel
+  description: Broken fan, light or switchboard
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken fan light India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_fan_light
+- label: exposed_wiring
+  domain: college
+  group: Hostel
+  description: Exposed or burnt wiring / sockets
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: exposed wiring India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: exposed_wiring
+- label: overloaded_socket
+  domain: college
+  group: Hostel
+  description: Overloaded extension board
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: overloaded socket India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: overloaded_socket
+- label: dirty_corridor
+  domain: college
+  group: Hostel
+  description: Dirty corridor / garbage in common area
+  data_status: Partial
+  dataset: Dirty floor (Roboflow search)
+  link: https://universe.roboflow.com/search?q=class%3Adirty+floor
+  keywords: dirty corridor India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dirty_corridor
+- label: dirty_water_cooler
+  domain: college
+  group: Hostel
+  description: Dirty, rusted or broken water cooler
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dirty water cooler India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dirty_water_cooler
+- label: broken_geyser
+  domain: college
+  group: Hostel
+  description: Broken geyser
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken geyser India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Bahar se theek dikh sakta hai
+  model_class: broken_geyser
+- label: pest_infestation
+  domain: college
+  group: Hostel
+  description: Rats, cockroaches, bedbugs, termites
+  data_status: Partial
+  dataset: Pest detection (Kaggle)
+  link: https://www.kaggle.com/datasets/bhavyabhalla2701/pest-detection-dataset
+  keywords: pest infestation India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: pest_infestation
+- label: dirty_toilet
+  domain: college
+  group: Washrooms
+  description: Dirty or choked toilet
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dirty toilet India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dirty_toilet
+- label: broken_tap_flush
+  domain: college
+  group: Washrooms
+  description: Broken tap, flush or shower
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken tap flush India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_tap_flush
+- label: washroom_leak
+  domain: college
+  group: Washrooms
+  description: Leaking pipe / wet floor
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: washroom leak India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: water_leak
+- label: broken_stall_door
+  domain: college
+  group: Washrooms
+  description: Missing door or broken lock on stall
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken stall door India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_stall_door
+- label: no_soap
+  domain: college
+  group: Washrooms
+  description: Empty or missing soap dispenser
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: no soap India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: no_soap
+- label: no_water
+  domain: college
+  group: Washrooms
+  description: Dry tap / empty tank
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: no water India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Text se confirm karo
+  model_class: dry_tap
+- label: contaminated_food
+  domain: college
+  group: Mess & Canteen
+  description: Insects or hair in food
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: contaminated food India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: contaminated_food
+- label: spoiled_food
+  domain: college
+  group: Mess & Canteen
+  description: Stale, mouldy or discoloured food
+  data_status: Partial
+  dataset: Fresh and stale (Kaggle)
+  link: https://www.kaggle.com/datasets/swoyam2609/fresh-and-stale-classification
+  keywords: spoiled food India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: spoiled_food
+- label: uncovered_food
+  domain: college
+  group: Mess & Canteen
+  description: Food left uncovered
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: uncovered food India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: uncovered_food
+- label: unhygienic_kitchen
+  domain: college
+  group: Mess & Canteen
+  description: Dirty kitchen floor or walls
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: unhygienic kitchen India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: unhygienic_kitchen
+- label: dirty_utensils
+  domain: college
+  group: Mess & Canteen
+  description: Dirty plates or utensils
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dirty utensils India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dirty_utensils
+- label: kitchen_garbage
+  domain: college
+  group: Mess & Canteen
+  description: Garbage near cooking area
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: kitchen garbage India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: kitchen_garbage
+- label: dirty_water_container
+  domain: college
+  group: Mess & Canteen
+  description: Water stored in dirty container
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: dirty water container India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: dirty_water_container
+- label: broken_bench
+  domain: college
+  group: Classrooms
+  description: Broken bench, desk or chair
+  data_status: Partial
+  dataset: Furniture defect (Roboflow)
+  link: https://universe.roboflow.com/furniture-detection/furniture-defect-detection-pqsm0
+  keywords: broken bench India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_furniture
+- label: damaged_board
+  domain: college
+  group: Classrooms
+  description: Damaged blackboard / whiteboard
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged board India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_board
+- label: projector_not_working
+  domain: college
+  group: Classrooms
+  description: Projector or screen not working
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: projector not working India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Text ke saath use karo
+  model_class: projector_not_working
+- label: broken_ac_fan
+  domain: college
+  group: Classrooms
+  description: Broken AC or fan in classroom
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken ac fan India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_fan_light
+- label: broken_classroom_door
+  domain: college
+  group: Classrooms
+  description: Broken classroom window or door
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken classroom door India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_classroom_door
+- label: damaged_lab_equipment
+  domain: college
+  group: Labs
+  description: Damaged or broken lab equipment
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged lab equipment India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_lab_equipment
+- label: lab_exposed_wiring
+  domain: college
+  group: Labs
+  description: Exposed wiring at workbench
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: lab exposed wiring India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: exposed_wiring
+- label: unlabelled_chemicals
+  domain: college
+  group: Labs
+  description: Unlabelled or open chemical bottles
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: unlabelled chemicals India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: unlabelled_chemicals
+- label: missing_safety_gear
+  domain: college
+  group: Labs
+  description: No goggles, gloves or first-aid box
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: missing safety gear India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: missing_safety_gear
+- label: broken_fume_hood
+  domain: college
+  group: Labs
+  description: Broken fume hood
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken fume hood India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_fume_hood
+- label: broken_computer
+  domain: college
+  group: Labs
+  description: Broken computer or monitor
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken computer India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_computer
+- label: damaged_books
+  domain: college
+  group: Library
+  description: Damaged books
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged books India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_books
+- label: library_furniture
+  domain: college
+  group: Library
+  description: Broken library furniture
+  data_status: Partial
+  dataset: Furniture defect (Roboflow)
+  link: https://universe.roboflow.com/furniture-detection/furniture-defect-detection-pqsm0
+  keywords: library furniture India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_furniture
+- label: library_roof_leak
+  domain: college
+  group: Library
+  description: Leaking roof near shelves
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: library roof leak India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: ceiling_leak
+- label: campus_garbage
+  domain: college
+  group: Campus
+  description: Garbage pile / overflowing bin on campus
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: campus garbage India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: garbage_pile
+- label: broken_pathway
+  domain: college
+  group: Campus
+  description: Broken pathway or stairs
+  data_status: Partial
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: broken pathway India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_pathway
+- label: campus_waterlogging
+  domain: college
+  group: Campus
+  description: Waterlogging on campus
+  data_status: Ready
+  dataset: Water logging (Roboflow)
+  link: https://universe.roboflow.com/water-logging/water-logging
+  keywords: campus waterlogging India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: waterlogging
+- label: campus_light_not_working
+  domain: college
+  group: Campus
+  description: Campus streetlight not working
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: campus light not working India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Photo ka time bhi chahiye
+  model_class: light_off_night
+- label: broken_gate_wall
+  domain: college
+  group: Campus
+  description: Broken compound wall or gate
+  data_status: Partial
+  dataset: Urban Issues (Kaggle)
+  link: https://www.kaggle.com/datasets/akinduhiman/urban-issues-dataset
+  keywords: broken gate wall India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_gate_wall
+- label: overgrown_vegetation
+  domain: college
+  group: Campus
+  description: Overgrown grass or bushes
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: overgrown vegetation India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: overgrown_vegetation
+- label: campus_fallen_tree
+  domain: college
+  group: Campus
+  description: Fallen tree or branch on campus
+  data_status: Ready
+  dataset: Urban-Anomaly (Zenodo)
+  link: https://zenodo.org/records/21724346
+  keywords: campus fallen tree India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: fallen_tree
+- label: damaged_court
+  domain: college
+  group: Sports
+  description: Damaged court or turf
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged court India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_court
+- label: broken_sports_equipment
+  domain: college
+  group: Sports
+  description: Broken goalpost, net or equipment
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken sports equipment India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_sports_equipment
+- label: damaged_gym_equipment
+  domain: college
+  group: Sports
+  description: Damaged gym equipment
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged gym equipment India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_gym_equipment
+- label: expired_extinguisher
+  domain: college
+  group: Safety
+  description: Expired or empty fire extinguisher
+  data_status: Partial
+  dataset: Fire extinguisher (Roboflow search)
+  link: https://universe.roboflow.com/search?q=class%3Afire-extinguisher
+  keywords: expired extinguisher India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Date padhne ko OCR chahiye
+  model_class: expired_extinguisher
+- label: blocked_exit
+  domain: college
+  group: Safety
+  description: Blocked emergency exit
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: blocked exit India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: blocked_exit
+- label: broken_railing
+  domain: college
+  group: Safety
+  description: Broken staircase railing
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken railing India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_railing
+- label: unlit_area
+  domain: college
+  group: Safety
+  description: Dark / unlit area at night
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: unlit area India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Photo ka time bhi chahiye
+  model_class: light_off_night
+- label: broken_cctv
+  domain: college
+  group: Safety
+  description: Broken or non-working CCTV camera
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken cctv India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Bahar se theek dikh sakta hai
+  model_class: broken_cctv
+- label: damaged_parking
+  domain: college
+  group: Safety
+  description: Damaged parking area
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged parking India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: damaged_parking
+- label: damaged_college_bus
+  domain: college
+  group: Transport
+  description: Broken seats or windows in college bus
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: damaged college bus India
+  photo_ok: Mushkil
+  is_mushkil: true
+  note: Alag se bus photos chahiye
+  model_class: damaged_college_bus
+- label: blocked_bus_bay
+  domain: college
+  group: Transport
+  description: Blocked bus bay / unsafe parking
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: blocked bus bay India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: blocked_bus_bay
+- label: no_ramp_or_lift
+  domain: college
+  group: Accessibility
+  description: No ramp or lift for differently-abled students
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: no ramp or lift India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: no_ramp
+- label: broken_lift
+  domain: college
+  group: Accessibility
+  description: Broken lift door or buttons
+  data_status: Auto-download
+  dataset: download.py (web images)
+  link: ''
+  keywords: broken lift India
+  photo_ok: Haan
+  is_mushkil: false
+  note: ''
+  model_class: broken_lift
+model_classes:
+  abandoned_vehicle:
+    model_class: abandoned_vehicle
+    labels:
+    - abandoned_vehicle
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Abandoned or burnt vehicle on road
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - abandoned vehicle India
+    - abandoned rusted car roadside street
+    - burnt abandoned vehicle road
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - India Driving Dataset
+  biomedical_waste:
+    model_class: biomedical_waste
+    labels:
+    - biomedical_waste
+    domains:
+    - district
+    groups:
+    - Sanitation & Health
+    descriptions:
+    - Syringes, gloves, medical waste dumped
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - biomedical waste India
+    - dumped syringes medical gloves hospital waste
+    - biohazard biomedical waste open dump
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  blocked_bus_bay:
+    model_class: blocked_bus_bay
+    labels:
+    - blocked_bus_bay
+    domains:
+    - college
+    groups:
+    - Transport
+    descriptions:
+    - Blocked bus bay / unsafe parking
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - blocked bus bay India
+    - cars blocking bus bay stop parking area
+    - congested unsafe bus parking zone
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  blocked_drain:
+    model_class: blocked_drain
+    labels:
+    - blocked_drain
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Blocked or choked drain
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - blocked drain India
+    - clogged storm drain full of plastic garbage
+    - blocked roadside gutter drain India
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Drain (Roboflow search)
+  blocked_exit:
+    model_class: blocked_exit
+    labels:
+    - blocked_exit
+    domains:
+    - college
+    groups:
+    - Safety
+    descriptions:
+    - Blocked emergency exit
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - blocked exit India
+    - emergency exit door blocked boxes chairs
+    - obstructed fire exit hallway
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  blocked_wheelchair_path:
+    model_class: blocked_wheelchair_path
+    labels:
+    - blocked_wheelchair_path
+    domains:
+    - district
+    groups:
+    - Accessibility
+    descriptions:
+    - Footpath blocked for wheelchairs
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - blocked wheelchair path India
+    - wheelchair sidewalk blocked parked scooter pole
+    - obstructed accessible ramp footpath
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_canal:
+    model_class: broken_canal
+    labels:
+    - broken_canal
+    domains:
+    - district
+    groups:
+    - Rural
+    descriptions:
+    - Broken irrigation canal
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken canal India
+    - broken concrete irrigation canal wall leak water
+    - damaged rural water canal embankment
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_cctv:
+    model_class: broken_cctv
+    labels:
+    - broken_cctv
+    domains:
+    - college
+    groups:
+    - Safety
+    descriptions:
+    - Broken or non-working CCTV camera
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - broken cctv India
+    - broken hanging damaged CCTV security camera
+    - smashed dome security camera
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_classroom_door:
+    model_class: broken_classroom_door
+    labels:
+    - broken_classroom_door
+    domains:
+    - college
+    groups:
+    - Classrooms
+    descriptions:
+    - Broken classroom window or door
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken classroom door India
+    - broken wooden classroom door hinge lock
+    - damaged cracked door panel room
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_computer:
+    model_class: broken_computer
+    labels:
+    - broken_computer
+    domains:
+    - college
+    groups:
+    - Labs
+    descriptions:
+    - Broken computer or monitor
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken computer India
+    - cracked broken desktop computer monitor keyboard lab
+    - damaged PC screen computer lab
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_crash_barrier:
+    model_class: broken_crash_barrier
+    labels:
+    - broken_crash_barrier
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Broken crash barrier on highway/bridge
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken crash barrier India
+    - damaged metal highway guardrail crash barrier
+    - bent road safety railing
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_fan_light:
+    model_class: broken_fan_light
+    labels:
+    - broken_fan_light
+    - broken_ac_fan
+    domains:
+    - college
+    groups:
+    - Classrooms
+    - Hostel
+    descriptions:
+    - Broken fan, light or switchboard
+    - Broken AC or fan in classroom
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken fan light India
+    - broken ac fan India
+    - broken bent ceiling fan hanging tubelight
+    - damaged electrical switchboard light fixture
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_fume_hood:
+    model_class: broken_fume_hood
+    labels:
+    - broken_fume_hood
+    domains:
+    - college
+    groups:
+    - Labs
+    descriptions:
+    - Broken fume hood
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken fume hood India
+    - broken cracked glass laboratory fume hood
+    - damaged chemistry exhaust hood
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_furniture:
+    model_class: broken_furniture
+    labels:
+    - broken_hostel_furniture
+    - broken_bench
+    - library_furniture
+    domains:
+    - college
+    groups:
+    - Classrooms
+    - Hostel
+    - Library
+    descriptions:
+    - Broken bed, cupboard, door or lock
+    - Broken bench, desk or chair
+    - Broken library furniture
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - broken hostel furniture India
+    - broken bench India
+    - library furniture India
+    - broken wooden classroom desk bench chair leg
+    - damaged hostel bed cupboard broken door
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Furniture defect (Roboflow)
+  broken_gate_wall:
+    model_class: broken_gate_wall
+    labels:
+    - broken_gate_wall
+    domains:
+    - college
+    groups:
+    - Campus
+    descriptions:
+    - Broken compound wall or gate
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - broken gate wall India
+    - broken rusted metal iron gate collapsed wall
+    - damaged campus boundary wall
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  broken_geyser:
+    model_class: broken_geyser
+    labels:
+    - broken_geyser
+    domains:
+    - college
+    groups:
+    - Hostel
+    descriptions:
+    - Broken geyser
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - broken geyser India
+    - damaged leaking electric wall water heater geyser
+    - rusted broken bathroom geyser
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_lift:
+    model_class: broken_lift
+    labels:
+    - broken_lift
+    domains:
+    - college
+    groups:
+    - Accessibility
+    descriptions:
+    - Broken lift door or buttons
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken lift India
+    - out of order elevator lift broken door buttons
+    - damaged lift control panel
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_pathway:
+    model_class: broken_pathway
+    labels:
+    - broken_pathway
+    domains:
+    - college
+    groups:
+    - Campus
+    descriptions:
+    - Broken pathway or stairs
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - broken pathway India
+    - broken cracked concrete walkway stairs steps
+    - damaged outdoor paved pathway
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  broken_public_tap:
+    model_class: broken_public_tap
+    labels:
+    - broken_public_tap
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Broken public tap or hand pump
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken public tap India
+    - broken leaking street water tap handpump India
+    - damaged public drinking water tap
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_railing:
+    model_class: broken_railing
+    labels:
+    - broken_railing
+    domains:
+    - college
+    groups:
+    - Safety
+    descriptions:
+    - Broken staircase railing
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken railing India
+    - broken bent rusted staircase handrail railing
+    - missing metal stair railing
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_solar_light:
+    model_class: broken_solar_light
+    labels:
+    - broken_solar_light
+    domains:
+    - district
+    groups:
+    - Rural
+    descriptions:
+    - Broken solar streetlight
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken solar light India
+    - broken tilted solar street light panel pole
+    - damaged solar lamp post village
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_speed_breaker:
+    model_class: broken_speed_breaker
+    labels:
+    - broken_speed_breaker
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Broken or missing speed breaker
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken speed breaker India
+    - damaged concrete speed bump road
+    - broken speed breaker street
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_sports_equipment:
+    model_class: broken_sports_equipment
+    labels:
+    - broken_sports_equipment
+    domains:
+    - college
+    groups:
+    - Sports
+    descriptions:
+    - Broken goalpost, net or equipment
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken sports equipment India
+    - torn broken football goal net basketball hoop
+    - damaged cricket net sports gear
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_stall_door:
+    model_class: broken_stall_door
+    labels:
+    - broken_stall_door
+    domains:
+    - college
+    groups:
+    - Washrooms
+    descriptions:
+    - Missing door or broken lock on stall
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken stall door India
+    - broken public restroom toilet stall door latch lock
+    - missing door bathroom cubicle
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_tactile_paving:
+    model_class: broken_tactile_paving
+    labels:
+    - broken_tactile_paving
+    domains:
+    - district
+    groups:
+    - Accessibility
+    descriptions:
+    - Broken tactile paving
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken tactile paving India
+    - broken cracked yellow tactile paving blocks sidewalk
+    - damaged braille sidewalk tiles
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_tap_flush:
+    model_class: broken_tap_flush
+    labels:
+    - broken_tap_flush
+    domains:
+    - college
+    groups:
+    - Washrooms
+    descriptions:
+    - Broken tap, flush or shower
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken tap flush India
+    - broken bathroom faucet tap leaking flush tank
+    - damaged shower head washroom pipe
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  broken_window:
+    model_class: broken_window
+    labels:
+    - broken_window
+    domains:
+    - college
+    groups:
+    - Hostel
+    descriptions:
+    - Broken window pane or mosquito net
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - broken window India
+    - shattered broken glass window pane frame
+    - torn window mosquito mesh net
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  burnt_meter_box:
+    model_class: burnt_meter_box
+    labels:
+    - burnt_meter_box
+    domains:
+    - district
+    groups:
+    - Electricity
+    descriptions:
+    - Sparking or burnt meter / junction box
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - burnt meter box India
+    - burnt melted electric meter junction box sparks
+    - charred electrical panel board
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  ceiling_leak:
+    model_class: ceiling_leak
+    labels:
+    - ceiling_leak
+    - library_roof_leak
+    domains:
+    - college
+    groups:
+    - Hostel
+    - Library
+    descriptions:
+    - Leaking ceiling or roof
+    - Leaking roof near shelves
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - ceiling leak India
+    - library roof leak India
+    - leaking wet ceiling water dripping damp roof
+    - water damaged peeling roof ceiling
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - BD3 building defects
+    - download.py (web images)
+  choked_nullah:
+    model_class: choked_nullah
+    labels:
+    - choked_nullah
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Nullah/canal full of plastic and silt
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - choked nullah India
+    - canal drain full of plastic waste silt India
+    - polluted choked nala garbage
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - TACO litter
+  collapsed_wall:
+    model_class: collapsed_wall
+    labels:
+    - collapsed_wall
+    domains:
+    - district
+    groups:
+    - Buildings & Public Property
+    descriptions:
+    - Collapsed compound wall
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - collapsed wall India
+    - collapsed broken brick compound boundary wall
+    - fallen debris brick wall
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  construction_debris:
+    model_class: construction_debris
+    labels:
+    - construction_debris
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Sand, bricks, debris dumped on road
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - construction debris India
+    - bricks sand rubble dumped on street road
+    - construction waste pile roadside
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - TACO litter
+  construction_dust:
+    model_class: construction_dust
+    labels:
+    - construction_dust
+    domains:
+    - district
+    groups:
+    - Environment
+    descriptions:
+    - Construction site without dust cover
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - construction dust India
+    - dusty building construction site no green net
+    - concrete debris dust cloud construction
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  contaminated_food:
+    model_class: contaminated_food
+    labels:
+    - contaminated_food
+    domains:
+    - college
+    groups:
+    - Mess & Canteen
+    descriptions:
+    - Insects or hair in food
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - contaminated food India
+    - fly insect cockroach hair found in cooked food plate
+    - unhygienic contaminated meal
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  crop_stubble_fire:
+    model_class: crop_stubble_fire
+    labels:
+    - crop_stubble_fire
+    domains:
+    - district
+    groups:
+    - Environment
+    descriptions:
+    - Crop-stubble or field fire
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - crop stubble fire India
+    - agricultural field crop stubble burning fire smoke India
+    - farm straw burning thick smoke
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_board:
+    model_class: damaged_board
+    labels:
+    - damaged_board
+    domains:
+    - college
+    groups:
+    - Classrooms
+    descriptions:
+    - Damaged blackboard / whiteboard
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged board India
+    - cracked scratched dirty classroom blackboard whiteboard
+    - peeling broken green chalkboard
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_books:
+    model_class: damaged_books
+    labels:
+    - damaged_books
+    domains:
+    - college
+    groups:
+    - Library
+    descriptions:
+    - Damaged books
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged books India
+    - torn ripped damaged water-soaked library books
+    - broken book binding messy shelf
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_bridge:
+    model_class: damaged_bridge
+    labels:
+    - damaged_bridge
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Cracked bridge / damaged culvert
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged bridge India
+    - cracked concrete bridge culvert damage
+    - broken bridge road collapse
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_bus_stop:
+    model_class: damaged_bus_stop
+    labels:
+    - damaged_bus_stop
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Broken or blocked bus stop
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged bus stop India
+    - broken damaged bus shelter stop India
+    - vandalized bus stop roof
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_college_bus:
+    model_class: damaged_college_bus
+    labels:
+    - damaged_college_bus
+    domains:
+    - college
+    groups:
+    - Transport
+    descriptions:
+    - Broken seats or windows in college bus
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - damaged college bus India
+    - torn broken bus seats cracked window glass interior
+    - damaged school college bus seat
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_court:
+    model_class: damaged_court
+    labels:
+    - damaged_court
+    domains:
+    - college
+    groups:
+    - Sports
+    descriptions:
+    - Damaged court or turf
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged court India
+    - cracked peeling basketball badminton court asphalt
+    - torn damaged artificial turf field
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_crematorium:
+    model_class: damaged_crematorium
+    labels:
+    - damaged_crematorium
+    domains:
+    - district
+    groups:
+    - Buildings & Public Property
+    descriptions:
+    - Damaged cemetery or crematorium
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged crematorium India
+    - dilapidated broken crematorium shed wall India
+    - damaged cemetery boundary wall
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_divider:
+    model_class: damaged_divider
+    labels:
+    - damaged_divider
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Damaged or missing road divider
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged divider India
+    - broken concrete road median divider
+    - damaged highway divider barrier
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_footpath:
+    model_class: damaged_footpath
+    labels:
+    - damaged_footpath
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Broken footpath / damaged paving
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - damaged footpath India
+    - broken sidewalk paving tiles India
+    - damaged pavement footpath
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  damaged_gym_equipment:
+    model_class: damaged_gym_equipment
+    labels:
+    - damaged_gym_equipment
+    domains:
+    - college
+    groups:
+    - Sports
+    descriptions:
+    - Damaged gym equipment
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged gym equipment India
+    - broken torn gym bench rusted dumbbell treadmill
+    - damaged fitness exercise machine
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_lab_equipment:
+    model_class: damaged_lab_equipment
+    labels:
+    - damaged_lab_equipment
+    domains:
+    - college
+    groups:
+    - Labs
+    descriptions:
+    - Damaged or broken lab equipment
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged lab equipment India
+    - broken laboratory glassware microscope equipment bench
+    - damaged science lab apparatus
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_panchayat_building:
+    model_class: damaged_panchayat_building
+    labels:
+    - damaged_panchayat_building
+    domains:
+    - district
+    groups:
+    - Rural
+    descriptions:
+    - Damaged gram panchayat building
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged panchayat building India
+    - cracked old village gram panchayat office building India
+    - dilapidated rural government building
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_park_equipment:
+    model_class: damaged_park_equipment
+    labels:
+    - damaged_park_equipment
+    domains:
+    - district
+    groups:
+    - Buildings & Public Property
+    descriptions:
+    - Broken benches, swings, gym equipment
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - damaged park equipment India
+    - broken rusty park swing bench playground
+    - damaged outdoor park slide seesaw
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Furniture defect (Roboflow)
+  damaged_parking:
+    model_class: damaged_parking
+    labels:
+    - damaged_parking
+    domains:
+    - college
+    groups:
+    - Safety
+    descriptions:
+    - Damaged parking area
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged parking India
+    - cracked pothole concrete parking lot area
+    - damaged roof parking shed
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_ration_shop:
+    model_class: damaged_ration_shop
+    labels:
+    - damaged_ration_shop
+    domains:
+    - district
+    groups:
+    - Rural
+    descriptions:
+    - Damaged ration shop premises
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged ration shop India
+    - old dilapidated ration shop building India
+    - cracked concrete small shop shutter
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damaged_school_building:
+    model_class: damaged_school_building
+    labels:
+    - damaged_school_building
+    domains:
+    - district
+    groups:
+    - Buildings & Public Property
+    descriptions:
+    - Damaged school / anganwadi building
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - damaged school building India
+    - dilapidated government school building cracked roof India
+    - damaged school classroom exterior
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - BD3 building defects
+  damaged_signboard:
+    model_class: damaged_signboard
+    labels:
+    - damaged_signboard
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Fallen, bent or missing road sign
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - damaged signboard India
+    - bent fallen road traffic sign board
+    - damaged street sign pole
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban-Anomaly (Zenodo)
+  damaged_transformer:
+    model_class: damaged_transformer
+    labels:
+    - damaged_transformer
+    domains:
+    - district
+    groups:
+    - Electricity
+    descriptions:
+    - Damaged transformer / open enclosure
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - damaged transformer India
+    - damaged open electrical transformer box pole
+    - rusted sparking distribution transformer
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Electric Pole Damages (Roboflow)
+  damaged_village_road:
+    model_class: damaged_village_road
+    labels:
+    - damaged_village_road
+    domains:
+    - district
+    groups:
+    - Rural
+    descriptions:
+    - Damaged village / kuccha road
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - damaged village road India
+    - muddy broken rural village dirt road India
+    - unpaved kuccha road potholes
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban-Anomaly (Zenodo)
+  damaged_water_tank:
+    model_class: damaged_water_tank
+    labels:
+    - damaged_water_tank
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Cracked, leaking or open water tank
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - damaged water tank India
+    - cracked leaking rooftop overhead water tank
+    - broken open plastic water tank
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  damp_wall_mould:
+    model_class: damp_wall_mould
+    labels:
+    - damp_wall_mould
+    domains:
+    - college
+    groups:
+    - Hostel
+    descriptions:
+    - Damp walls, mould, peeling paint
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - damp wall mould India
+    - damp wall black mold peeling paint seepage
+    - water stain fungus interior wall
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - BD3 building defects
+  dangerous_building:
+    model_class: dangerous_building
+    labels:
+    - dangerous_building
+    domains:
+    - district
+    groups:
+    - Buildings & Public Property
+    descriptions:
+    - Cracked, leaning or dilapidated building
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - dangerous building India
+    - cracked leaning dilapidated old building facade
+    - structural crack crumbling concrete wall
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - BD3 building defects
+  dangerous_tree:
+    model_class: dangerous_tree
+    labels:
+    - dangerous_tree
+    domains:
+    - district
+    groups:
+    - Environment
+    descriptions:
+    - Dry, dead or leaning tree likely to fall
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - dangerous tree India
+    - dead dry leaning tree tilted near building road
+    - hollow rotting tree risk falling
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  dead_animal:
+    model_class: dead_animal
+    labels:
+    - dead_animal
+    domains:
+    - district
+    groups:
+    - Sanitation & Health
+    descriptions:
+    - Dead animal on road
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - dead animal India
+    - dead stray cow dog road carcass
+    - roadkill dead animal street
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  dirty_corridor:
+    model_class: dirty_corridor
+    labels:
+    - dirty_corridor
+    domains:
+    - college
+    groups:
+    - Hostel
+    descriptions:
+    - Dirty corridor / garbage in common area
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - dirty corridor India
+    - dirty littered building hallway corridor floor trash
+    - unclean stained hostel corridor
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Dirty floor (Roboflow search)
+  dirty_tap_water:
+    model_class: dirty_tap_water
+    labels:
+    - dirty_tap_water
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Discoloured or contaminated tap water
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - dirty tap water India
+    - brown muddy dirty water glass faucet
+    - rusty discoloured tap water
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  dirty_toilet:
+    model_class: dirty_toilet
+    labels:
+    - dirty_public_toilet
+    - dirty_toilet
+    domains:
+    - college
+    - district
+    groups:
+    - Sanitation & Health
+    - Washrooms
+    descriptions:
+    - Dirty or broken public toilet
+    - Dirty or choked toilet
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - dirty public toilet India
+    - dirty toilet India
+    - filthy dirty public toilet bathroom urinal
+    - unclean choked Indian toilet washroom
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  dirty_utensils:
+    model_class: dirty_utensils
+    labels:
+    - dirty_utensils
+    domains:
+    - college
+    groups:
+    - Mess & Canteen
+    descriptions:
+    - Dirty plates or utensils
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - dirty utensils India
+    - stack of dirty unwashed oily metal plates utensils
+    - stained filthy canteen dishes
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  dirty_water_container:
+    model_class: dirty_water_container
+    labels:
+    - dirty_water_container
+    domains:
+    - college
+    groups:
+    - Mess & Canteen
+    descriptions:
+    - Water stored in dirty container
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - dirty water container India
+    - dirty stained plastic water drum bucket storage
+    - algae murky drinking water tank container
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  dirty_water_cooler:
+    model_class: dirty_water_cooler
+    labels:
+    - dirty_water_cooler
+    domains:
+    - college
+    groups:
+    - Hostel
+    descriptions:
+    - Dirty, rusted or broken water cooler
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - dirty water cooler India
+    - rusted dirty drinking water cooler steel dispenser
+    - moss algae stained water cooler
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  dry_tap:
+    model_class: dry_tap
+    labels:
+    - dry_tap
+    - no_water
+    domains:
+    - college
+    - district
+    groups:
+    - Washrooms
+    - Water & Drainage
+    descriptions:
+    - Dry public tap with empty pots
+    - Dry tap / empty tank
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - dry tap India
+    - no water India
+    - empty plastic pots queue dry water tap India
+    - dry faucet no water
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  e_waste:
+    model_class: e_waste
+    labels:
+    - e_waste
+    domains:
+    - district
+    groups:
+    - Sanitation & Health
+    descriptions:
+    - Electronic waste dumped in open
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - e waste India
+    - dumped old electronics monitors circuit boards pile
+    - electronic waste e-waste dump
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  expired_extinguisher:
+    model_class: expired_extinguisher
+    labels:
+    - expired_extinguisher
+    domains:
+    - college
+    groups:
+    - Safety
+    descriptions:
+    - Expired or empty fire extinguisher
+    tier: Partial
+    is_mushkil: true
+    target_clean_images: 48
+    search_queries:
+    - expired extinguisher India
+    - red fire extinguisher pressure gauge expired tag
+    - empty dusty fire extinguisher cylinder
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Fire extinguisher (Roboflow search)
+  exposed_wiring:
+    model_class: exposed_wiring
+    labels:
+    - exposed_wires
+    - exposed_wiring
+    - lab_exposed_wiring
+    domains:
+    - college
+    - district
+    groups:
+    - Electricity
+    - Hostel
+    - Labs
+    descriptions:
+    - Hanging, exposed or broken wires
+    - Exposed or burnt wiring / sockets
+    - Exposed wiring at workbench
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - exposed wires India
+    - exposed wiring India
+    - lab exposed wiring India
+    - dangling tangled exposed electrical wires pole
+    - burnt exposed electric socket wires wall
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+    - download.py (web images)
+  faded_road_marking:
+    model_class: faded_road_marking
+    labels:
+    - faded_road_marking
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Faded zebra crossing or lane markings
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - faded road marking India
+    - faded zebra crossing crosswalk road
+    - worn out lane markings asphalt
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  fallen_pole:
+    model_class: fallen_pole
+    labels:
+    - fallen_pole
+    domains:
+    - district
+    groups:
+    - Electricity
+    descriptions:
+    - Fallen or leaning electric pole
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - fallen pole India
+    - fallen leaning concrete electric utility pole road
+    - collapsed power pole tilted
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban-Anomaly (Zenodo)
+  fallen_tree:
+    model_class: fallen_tree
+    labels:
+    - fallen_tree
+    - campus_fallen_tree
+    domains:
+    - college
+    - district
+    groups:
+    - Campus
+    - Environment
+    descriptions:
+    - Fallen tree or branch
+    - Fallen tree or branch on campus
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - fallen tree India
+    - campus fallen tree India
+    - uprooted fallen tree blocking street road
+    - large broken tree branch fallen road
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban-Anomaly (Zenodo)
+  footpath_encroachment:
+    model_class: footpath_encroachment
+    labels:
+    - footpath_encroachment
+    domains:
+    - district
+    groups:
+    - Encroachment & Illegal Activity
+    descriptions:
+    - Hawkers / shops blocking footpath
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - footpath encroachment India
+    - street hawkers stalls blocking footpath sidewalk India
+    - shops encroaching pedestrian pavement
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  garbage_burning:
+    model_class: garbage_burning
+    labels:
+    - garbage_burning
+    domains:
+    - district
+    groups:
+    - Sanitation & Health
+    descriptions:
+    - Burning garbage or plastic
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - garbage burning India
+    - open burning plastic garbage smoke street India
+    - trash pile fire thick smoke
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  garbage_pile:
+    model_class: garbage_pile
+    labels:
+    - garbage_pile
+    - open_plot_dumping
+    - campus_garbage
+    domains:
+    - college
+    - district
+    groups:
+    - Campus
+    - Environment
+    - Sanitation & Health
+    descriptions:
+    - Garbage pile / open dumping
+    - Waste dumped on empty plot
+    - Garbage pile / overflowing bin on campus
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - garbage pile India
+    - open plot dumping India
+    - campus garbage India
+    - open garbage dump trash pile street India
+    - heap of roadside waste litter
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - TACO litter
+    - Urban-Anomaly (Zenodo)
+  illegal_construction:
+    model_class: illegal_construction
+    labels:
+    - illegal_construction
+    domains:
+    - district
+    groups:
+    - Encroachment & Illegal Activity
+    descriptions:
+    - Unauthorised construction on public land
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - illegal construction India
+    - unauthorized brick construction encroachment footpath
+    - illegal building construction narrow lane
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  illegal_hoarding:
+    model_class: illegal_hoarding
+    labels:
+    - illegal_hoarding
+    domains:
+    - district
+    groups:
+    - Encroachment & Illegal Activity
+    descriptions:
+    - Illegal hoardings and banners
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - illegal hoarding India
+    - huge unauthorized billboard hoarding banner street India
+    - collapsed tilted street banner hoarding
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  illegal_parking:
+    model_class: illegal_parking
+    labels:
+    - illegal_parking
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Vehicles parked on footpath
+    tier: Ready
+    is_mushkil: true
+    target_clean_images: 60
+    search_queries:
+    - illegal parking India
+    - car parked on footpath sidewalk India
+    - vehicles blocking footpath parking
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  illegal_posters:
+    model_class: illegal_posters
+    labels:
+    - illegal_posters
+    domains:
+    - district
+    groups:
+    - Buildings & Public Property
+    descriptions:
+    - Posters / graffiti on public walls
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - illegal posters India
+    - walls covered political posters graffiti street India
+    - torn posters pasted public wall
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban-Anomaly (Zenodo)
+  illegal_power_hook:
+    model_class: illegal_power_hook
+    labels:
+    - illegal_power_hook
+    domains:
+    - district
+    groups:
+    - Electricity
+    descriptions:
+    - Illegal hooking on electric pole
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - illegal power hook India
+    - illegal wire hook tapping electric pole India
+    - katiya power theft overhead wire
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  illegal_sand_mining:
+    model_class: illegal_sand_mining
+    labels:
+    - illegal_sand_mining
+    domains:
+    - district
+    groups:
+    - Encroachment & Illegal Activity
+    descriptions:
+    - Sand mining pits / trucks at riverbank
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - illegal sand mining India
+    - sand mining truck excavator riverbank pits India
+    - riverbank sand excavation
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  illegal_tree_cutting:
+    model_class: illegal_tree_cutting
+    labels:
+    - illegal_tree_cutting
+    domains:
+    - district
+    groups:
+    - Encroachment & Illegal Activity
+    descriptions:
+    - Fresh stumps from tree cutting
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - illegal tree cutting India
+    - fresh cut tree stump logs deforestation
+    - cut down tree trunk roadside
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  illegal_water_connection:
+    model_class: illegal_water_connection
+    labels:
+    - illegal_water_connection
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Tampered pipe / illegal tapping
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - illegal water connection India
+    - tangled illegal water pipe tapping meter
+    - tampered water supply pipeline
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  industrial_pollution:
+    model_class: industrial_pollution
+    labels:
+    - industrial_pollution
+    domains:
+    - district
+    groups:
+    - Environment
+    descriptions:
+    - Factory smoke or effluent discharge
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - industrial pollution India
+    - factory chimney thick black smoke pollution
+    - dark industrial chemical effluent pipe water
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  injured_animal:
+    model_class: injured_animal
+    labels:
+    - injured_animal
+    domains:
+    - district
+    groups:
+    - Animals
+    descriptions:
+    - Injured stray animal
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - injured animal India
+    - injured bleeding stray dog cow street rescue
+    - wounded street animal
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  kitchen_garbage:
+    model_class: kitchen_garbage
+    labels:
+    - kitchen_garbage
+    domains:
+    - college
+    groups:
+    - Mess & Canteen
+    descriptions:
+    - Garbage near cooking area
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - kitchen garbage India
+    - overflowing trash dustbin next to cooking stove kitchen
+    - garbage waste pile inside kitchen
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  lake_encroachment:
+    model_class: lake_encroachment
+    labels:
+    - lake_encroachment
+    domains:
+    - district
+    groups:
+    - Encroachment & Illegal Activity
+    descriptions:
+    - Encroachment on lake / nullah
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - lake encroachment India
+    - slum buildings encroaching lake edge waterbody
+    - construction debris filling pond lake
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  light_off_night:
+    model_class: light_off_night
+    labels:
+    - streetlight_not_working
+    - campus_light_not_working
+    - unlit_area
+    domains:
+    - college
+    - district
+    groups:
+    - Campus
+    - Electricity
+    - Safety
+    descriptions:
+    - Streetlight off at night
+    - Campus streetlight not working
+    - Dark / unlit area at night
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - streetlight not working India
+    - campus light not working India
+    - unlit area India
+    - dark unlit street road at night no streetlight
+    - dark alley campus night broken lamp
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: false
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  missing_drain_cover:
+    model_class: missing_drain_cover
+    labels:
+    - missing_drain_cover
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Broken or missing drain grating
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - missing drain cover India
+    - broken missing metal drain grate cover
+    - open storm drain grating missing
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Manhole cover (Roboflow)
+  missing_safety_gear:
+    model_class: missing_safety_gear
+    labels:
+    - missing_safety_gear
+    domains:
+    - college
+    groups:
+    - Labs
+    descriptions:
+    - No goggles, gloves or first-aid box
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - missing safety gear India
+    - empty first aid kit box wall lab
+    - laboratory bench without safety goggles gloves
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  no_ramp:
+    model_class: no_ramp
+    labels:
+    - no_ramp
+    - no_ramp_or_lift
+    domains:
+    - college
+    - district
+    groups:
+    - Accessibility
+    descriptions:
+    - No ramp at public building
+    - No ramp or lift for differently-abled students
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - no ramp India
+    - no ramp or lift India
+    - public building entrance stairs no wheelchair ramp
+    - steep steps entrance without ramp
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  no_soap:
+    model_class: no_soap
+    labels:
+    - no_soap
+    domains:
+    - college
+    groups:
+    - Washrooms
+    descriptions:
+    - Empty or missing soap dispenser
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - no soap India
+    - empty broken wall liquid soap dispenser washroom
+    - missing soap dispenser sink bathroom
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  open_manhole:
+    model_class: open_manhole
+    labels:
+    - open_manhole
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Open or broken manhole cover
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - open manhole India
+    - open uncovered manhole road hazard India
+    - missing manhole cover street hole
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Manhole cover (Roboflow)
+  open_road_work:
+    model_class: open_road_work
+    labels:
+    - open_road_work
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Dug-up road / open trench left unfinished
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - open road work India
+    - dug up road open trench construction India
+    - unfinished road excavation trench
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  overflowing_bin:
+    model_class: overflowing_bin
+    labels:
+    - overflowing_bin
+    domains:
+    - district
+    groups:
+    - Sanitation & Health
+    descriptions:
+    - Overflowing garbage bin
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - overflowing bin India
+    - overflowing public dustbin garbage bin street
+    - full trash can spilling waste
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Overflowing bins (Roboflow search)
+  overflowing_drain:
+    model_class: overflowing_drain
+    labels:
+    - overflowing_drain
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Overflowing drain / sewage on road
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - overflowing drain India
+    - overflowing sewer manhole sewage on road
+    - open drain overflowing dirty water street
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Drain (Roboflow search)
+  overflowing_septic:
+    model_class: overflowing_septic
+    labels:
+    - overflowing_septic
+    domains:
+    - district
+    groups:
+    - Sanitation & Health
+    descriptions:
+    - Overflowing septic tank
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - overflowing septic India
+    - overflowing septic tank sewage sludge leak
+    - septic waste spilling ground
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  overgrown_vegetation:
+    model_class: overgrown_vegetation
+    labels:
+    - overgrown_vegetation
+    domains:
+    - college
+    groups:
+    - Campus
+    descriptions:
+    - Overgrown grass or bushes
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - overgrown vegetation India
+    - overgrown wild grass weeds bushes covering pathway
+    - untrimmed thick bushes campus
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  overloaded_socket:
+    model_class: overloaded_socket
+    labels:
+    - overloaded_socket
+    domains:
+    - college
+    groups:
+    - Hostel
+    descriptions:
+    - Overloaded extension board
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - overloaded socket India
+    - overloaded power strip extension board too many plugs
+    - tangled electric plugs socket hazard
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  pest_infestation:
+    model_class: pest_infestation
+    labels:
+    - pest_infestation
+    domains:
+    - college
+    groups:
+    - Hostel
+    descriptions:
+    - Rats, cockroaches, bedbugs, termites
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - pest infestation India
+    - cockroaches rats bedbugs termites indoor floor wall
+    - insect pest infestation kitchen room
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Pest detection (Kaggle)
+  polluted_waterbody:
+    model_class: polluted_waterbody
+    labels:
+    - polluted_waterbody
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Algae-covered or polluted lake/pond
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - polluted waterbody India
+    - green algae polluted lake pond water
+    - dirty plastic polluted pond waterbody
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  pothole:
+    model_class: pothole
+    labels:
+    - pothole
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Pothole on road
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - pothole India
+    - deep pothole asphalt road India
+    - broken road pothole street
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban-Anomaly (Zenodo)
+  projector_not_working:
+    model_class: projector_not_working
+    labels:
+    - projector_not_working
+    domains:
+    - college
+    groups:
+    - Classrooms
+    descriptions:
+    - Projector or screen not working
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - projector not working India
+    - classroom ceiling projector blank screen error
+    - broken hanging multimedia projector
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  road_cave_in:
+    model_class: road_cave_in
+    labels:
+    - road_cave_in
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Road cave-in / sinkhole
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - road cave in India
+    - road sinkhole collapse street India
+    - caved in road crater
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  road_crack:
+    model_class: road_crack
+    labels:
+    - road_crack
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Cracks on road surface
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - road crack India
+    - asphalt road cracks alligator cracking
+    - cracked concrete road surface
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban-Anomaly (Zenodo)
+  sewage_into_waterbody:
+    model_class: sewage_into_waterbody
+    labels:
+    - sewage_into_waterbody
+    domains:
+    - district
+    groups:
+    - Water & Drainage
+    descriptions:
+    - Sewage flowing into river/lake
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - sewage into waterbody India
+    - dirty sewage drain pipe flowing into river
+    - wastewater discharge into lake
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  signal_not_working:
+    model_class: signal_not_working
+    labels:
+    - signal_not_working
+    domains:
+    - district
+    groups:
+    - Roads & Transport
+    descriptions:
+    - Traffic signal off or damaged
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - signal not working India
+    - broken traffic light pole not working
+    - damaged traffic signal intersection
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: false
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  spoiled_food:
+    model_class: spoiled_food
+    labels:
+    - spoiled_food
+    domains:
+    - college
+    groups:
+    - Mess & Canteen
+    descriptions:
+    - Stale, mouldy or discoloured food
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - spoiled food India
+    - moldy rotten stale food rice bread vegetables
+    - spoilt fungus food dish
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Fresh and stale (Kaggle)
+  stagnant_water:
+    model_class: stagnant_water
+    labels:
+    - stagnant_water
+    domains:
+    - district
+    groups:
+    - Sanitation & Health
+    descriptions:
+    - Stagnant water / mosquito breeding spot
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - stagnant water India
+    - stagnant dirty puddle mosquito breeding water
+    - standing murky water ground
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: false
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Stagnant water and wet surface
+  stray_cattle:
+    model_class: stray_cattle
+    labels:
+    - stray_cattle
+    domains:
+    - district
+    groups:
+    - Animals
+    descriptions:
+    - Stray cattle on road
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - stray cattle India
+    - cows stray cattle sitting middle road traffic India
+    - buffaloes walking Indian street
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - India Driving Dataset
+  stray_dog_pack:
+    model_class: stray_dog_pack
+    labels:
+    - stray_dog_pack
+    domains:
+    - district
+    groups:
+    - Animals
+    descriptions:
+    - Dog pack near school / bus stop
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - stray dog pack India
+    - pack of stray street dogs together road India
+    - group of stray dogs school gate
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  streetlight_on_daytime:
+    model_class: streetlight_on_daytime
+    labels:
+    - streetlight_on_daytime
+    domains:
+    - district
+    groups:
+    - Electricity
+    descriptions:
+    - Streetlight on during the day
+    tier: Auto-download
+    is_mushkil: true
+    target_clean_images: 40
+    search_queries:
+    - streetlight on daytime India
+    - street lamp light glowing during daylight afternoon
+    - streetlight turned on daytime
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: false
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  uncovered_food:
+    model_class: uncovered_food
+    labels:
+    - uncovered_food
+    domains:
+    - college
+    groups:
+    - Mess & Canteen
+    descriptions:
+    - Food left uncovered
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - uncovered food India
+    - open uncovered cooked food trays canteen flies
+    - exposed mess food buffet without lid
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  unhygienic_kitchen:
+    model_class: unhygienic_kitchen
+    labels:
+    - unhygienic_kitchen
+    domains:
+    - college
+    groups:
+    - Mess & Canteen
+    descriptions:
+    - Dirty kitchen floor or walls
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - unhygienic kitchen India
+    - filthy greasy dirty restaurant kitchen floor walls
+    - messy unhygienic cooking area
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  unlabelled_chemicals:
+    model_class: unlabelled_chemicals
+    labels:
+    - unlabelled_chemicals
+    domains:
+    - college
+    groups:
+    - Labs
+    descriptions:
+    - Unlabelled or open chemical bottles
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - unlabelled chemicals India
+    - chemical reagent bottles missing labels open cap lab
+    - messy unlabelled lab bottles
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  vandalised_property:
+    model_class: vandalised_property
+    labels:
+    - vandalised_property
+    domains:
+    - district
+    groups:
+    - Buildings & Public Property
+    descriptions:
+    - Vandalised statue or public property
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - vandalised property India
+    - vandalized broken public bench statue bus shelter
+    - damaged public property graffiti
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+  water_leak:
+    model_class: water_leak
+    labels:
+    - pipeline_leak
+    - washroom_leak
+    domains:
+    - college
+    - district
+    groups:
+    - Washrooms
+    - Water & Drainage
+    descriptions:
+    - Burst or leaking water pipeline
+    - Leaking pipe / wet floor
+    tier: Auto-download
+    is_mushkil: false
+    target_clean_images: 40
+    search_queries:
+    - pipeline leak India
+    - washroom leak India
+    - burst water pipe leaking gushing water street
+    - leaking bathroom pipe wet floor
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - download.py (web images)
+  waterlogging:
+    model_class: waterlogging
+    labels:
+    - waterlogging
+    - campus_waterlogging
+    domains:
+    - college
+    - district
+    groups:
+    - Campus
+    - Water & Drainage
+    descriptions:
+    - Waterlogged road or underpass
+    - Waterlogging on campus
+    tier: Ready
+    is_mushkil: false
+    target_clean_images: 60
+    search_queries:
+    - waterlogging India
+    - campus waterlogging India
+    - flooded waterlogged city street road India
+    - heavy rain waterlogging cars road
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Water logging (Roboflow)
+  wires_touching_trees:
+    model_class: wires_touching_trees
+    labels:
+    - wires_touching_trees
+    domains:
+    - district
+    groups:
+    - Electricity
+    descriptions:
+    - Electric wires touching trees
+    tier: Partial
+    is_mushkil: false
+    target_clean_images: 48
+    search_queries:
+    - wires touching trees India
+    - power lines electrical wires touching tree branches
+    - overgrown tree branches power cables
+    aug_profile:
+      horizontal_flip: true
+      vertical_flip: false
+      color_jitter: true
+      brightness_shift: true
+      mild_rotation: true
+      mild_crop: true
+      jpeg_noise: true
+    dataset_sources:
+    - Urban Issues (Kaggle)
+domain_groups:
+  college:
+    Accessibility:
+    - broken_lift
+    - no_ramp
+    Campus:
+    - broken_gate_wall
+    - broken_pathway
+    - fallen_tree
+    - garbage_pile
+    - light_off_night
+    - overgrown_vegetation
+    - waterlogging
+    Classrooms:
+    - broken_classroom_door
+    - broken_fan_light
+    - broken_furniture
+    - damaged_board
+    - projector_not_working
+    Hostel:
+    - broken_fan_light
+    - broken_furniture
+    - broken_geyser
+    - broken_window
+    - ceiling_leak
+    - damp_wall_mould
+    - dirty_corridor
+    - dirty_water_cooler
+    - exposed_wiring
+    - overloaded_socket
+    - pest_infestation
+    Labs:
+    - broken_computer
+    - broken_fume_hood
+    - damaged_lab_equipment
+    - exposed_wiring
+    - missing_safety_gear
+    - unlabelled_chemicals
+    Library:
+    - broken_furniture
+    - ceiling_leak
+    - damaged_books
+    Mess & Canteen:
+    - contaminated_food
+    - dirty_utensils
+    - dirty_water_container
+    - kitchen_garbage
+    - spoiled_food
+    - uncovered_food
+    - unhygienic_kitchen
+    Safety:
+    - blocked_exit
+    - broken_cctv
+    - broken_railing
+    - damaged_parking
+    - expired_extinguisher
+    - light_off_night
+    Sports:
+    - broken_sports_equipment
+    - damaged_court
+    - damaged_gym_equipment
+    Transport:
+    - blocked_bus_bay
+    - damaged_college_bus
+    Washrooms:
+    - broken_stall_door
+    - broken_tap_flush
+    - dirty_toilet
+    - dry_tap
+    - no_soap
+    - water_leak
+  district:
+    Accessibility:
+    - blocked_wheelchair_path
+    - broken_tactile_paving
+    - no_ramp
+    Animals:
+    - injured_animal
+    - stray_cattle
+    - stray_dog_pack
+    Buildings & Public Property:
+    - collapsed_wall
+    - damaged_crematorium
+    - damaged_park_equipment
+    - damaged_school_building
+    - dangerous_building
+    - illegal_posters
+    - vandalised_property
+    Electricity:
+    - burnt_meter_box
+    - damaged_transformer
+    - exposed_wiring
+    - fallen_pole
+    - illegal_power_hook
+    - light_off_night
+    - streetlight_on_daytime
+    - wires_touching_trees
+    Encroachment & Illegal Activity:
+    - footpath_encroachment
+    - illegal_construction
+    - illegal_hoarding
+    - illegal_sand_mining
+    - illegal_tree_cutting
+    - lake_encroachment
+    Environment:
+    - construction_dust
+    - crop_stubble_fire
+    - dangerous_tree
+    - fallen_tree
+    - garbage_pile
+    - industrial_pollution
+    Roads & Transport:
+    - abandoned_vehicle
+    - broken_crash_barrier
+    - broken_speed_breaker
+    - construction_debris
+    - damaged_bridge
+    - damaged_bus_stop
+    - damaged_divider
+    - damaged_footpath
+    - damaged_signboard
+    - faded_road_marking
+    - illegal_parking
+    - open_road_work
+    - pothole
+    - road_cave_in
+    - road_crack
+    - signal_not_working
+    Rural:
+    - broken_canal
+    - broken_solar_light
+    - damaged_panchayat_building
+    - damaged_ration_shop
+    - damaged_village_road
+    Sanitation & Health:
+    - biomedical_waste
+    - dead_animal
+    - dirty_toilet
+    - e_waste
+    - garbage_burning
+    - garbage_pile
+    - overflowing_bin
+    - overflowing_septic
+    - stagnant_water
+    Water & Drainage:
+    - blocked_drain
+    - broken_public_tap
+    - choked_nullah
+    - damaged_water_tank
+    - dirty_tap_water
+    - dry_tap
+    - illegal_water_connection
+    - missing_drain_cover
+    - open_manhole
+    - overflowing_drain
+    - polluted_waterbody
+    - sewage_into_waterbody
+    - water_leak
+    - waterlogging
