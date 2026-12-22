@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment / secrets (API keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+
+# OS / editor clutter
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary / raw fetch scratch files
+data/raw/
+reports/_tmp_*
